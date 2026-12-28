@@ -108,7 +108,7 @@
           <div class="text-xs text-slate-400 mt-1">API endpoints monitored</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-          <div class="text-2xl font-mono font-bold text-white">~$150/mo</div>
+          <div class="text-2xl font-mono font-bold text-white">~$15000/mo</div>
           <div class="text-xs text-slate-400 mt-1">13 serverless apps run rate</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
@@ -123,7 +123,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white">Projects &amp; AI Systems (6)</h2>
-          <p class="text-sm text-slate-400 mt-1">Click any card to inspect architecture flow, design tradeoffs, and operational impact.</p>
+          <p class="text-sm text-slate-400 mt-1">Architect-level case studies (~500 words each) with flow diagrams, security boundaries, and failure modes.</p>
         </div>
         <div id="filterBar" class="flex flex-wrap gap-2 text-xs font-mono">
           <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">All (6)</button>
@@ -145,7 +145,6 @@
         </p>
       </div>
 
-      <!-- 5 Architecture Principles -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
           <div class="text-xs font-mono text-emerald-400">01 &bull; SERVERLESS-FIRST</div>
@@ -169,7 +168,6 @@
         </div>
       </div>
 
-      <!-- Layered Diagram & Security Boundary -->
       <div class="grid lg:grid-cols-2 gap-5">
         <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
           <h3 class="text-sm font-mono font-semibold text-emerald-300 uppercase">Layered Platform &amp; Ticket Flow</h3>
@@ -194,7 +192,6 @@
         </div>
       </div>
 
-      <!-- Monthly Cost Breakdown -->
       <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-mono font-semibold text-white uppercase">Monthly Cost &amp; ROI Breakdown</h3>
@@ -273,18 +270,18 @@
     <section id="blog" class="space-y-4">
       <h2 class="text-2xl font-bold text-white">Engineering Notes</h2>
       <div class="grid md:grid-cols-3 gap-4">
-        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
-          <div class="text-xs font-mono text-emerald-400">ARCHITECTURE</div>
+        <article data-blog="vpc-split" class="blog-card cursor-pointer p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 transition space-y-2">
+          <div class="text-xs font-mono text-emerald-400">ARCHITECTURE &bull; READ NOTE</div>
           <h3 class="font-semibold text-white">Why We Split VPC DB Queries from Bedrock</h3>
           <p class="text-xs text-slate-400">Keeping AI Lambda outside the VPC avoids NAT latency while enforcing zero database credentials in the LLM tier.</p>
         </article>
-        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
-          <div class="text-xs font-mono text-emerald-400">AGENTS</div>
+        <article data-blog="approval-agent" class="blog-card cursor-pointer p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 transition space-y-2">
+          <div class="text-xs font-mono text-emerald-400">AGENTS &bull; READ NOTE</div>
           <h3 class="font-semibold text-white">Approval-Aware Ticket Provisioning</h3>
           <p class="text-xs text-slate-400">Tracking multi-turn ticket state in DynamoDB to trigger EBS, Redshift, and APEX access only after manager sign-off.</p>
         </article>
-        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
-          <div class="text-xs font-mono text-emerald-400">PERFORMANCE</div>
+        <article data-blog="sql-plans" class="blog-card cursor-pointer p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 transition space-y-2">
+          <div class="text-xs font-mono text-emerald-400">PERFORMANCE &bull; READ NOTE</div>
           <h3 class="font-semibold text-white">Skipping PL/SQL Wrappers for Real Plans</h3>
           <p class="text-xs text-slate-400">Matching child SQL via request_id and ASH before running DBMS_XPLAN.DISPLAY_CURSOR for actionable index advice.</p>
         </article>
@@ -305,18 +302,42 @@
   </main>
 
   <!-- Project Detail Modal -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="max-w-xl w-full rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full max-h-[88vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span id="modalCategory" class="text-emerald-400"></span>
+            <span id="modalMetrics" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300"></span>
+          </div>
+          <h3 id="modalTitle" class="text-2xl font-bold text-white mt-2"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggleEssayMode" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+            5 Sections
+          </button>
+          <button id="closeModal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <pre id="modalFlow" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto"></pre>
+      <div id="modalBody" class="space-y-4 text-sm text-slate-300 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Blog Reader Modal -->
+  <div id="blogModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <div id="modalCategory" class="text-xs font-mono text-emerald-400"></div>
-          <h3 id="modalTitle" class="text-xl font-bold text-white mt-1"></h3>
+          <div id="blogTag" class="text-xs font-mono text-emerald-400"></div>
+          <h3 id="blogTitle" class="text-xl font-bold text-white mt-1"></h3>
         </div>
-        <button id="closeModal" type="button" class="text-slate-400 hover:text-white text-sm font-mono">ESC / Close</button>
+        <button id="closeBlogModal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:text-white">Close</button>
       </div>
-      <p id="modalSummary" class="text-sm text-slate-300 leading-relaxed"></p>
-      <pre id="modalFlow" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto"></pre>
-      <div id="modalOutcome" class="text-xs font-mono text-slate-300"></div>
+      <div id="blogContent" class="text-sm text-slate-300 leading-relaxed space-y-3"></div>
     </div>
   </div>
 
@@ -327,85 +348,272 @@
         title: 'Autonomous Ticket Resolution Agent',
         category: 'agents',
         label: 'AI AGENT',
-        summary: 'EventBridge-triggered Lambda (60s poll) that classifies 15 ticket categories via Bedrock, queries ERP status, searches KB, comments with chat links, and auto-provisions access upon manager approval.',
         flow: 'EventBridge (60s) -> Classify (15) -> ERP/KB -> Comment -> Approval -> Provision',
-        outcome: '1,500+ monthly tickets automated with DynamoDB state tracking.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Enterprise ERP and supply chain support queues routinely drown senior engineers in repetitive lookups, misrouted tickets, and manual access requests. Across 1,500+ monthly tickets, human triage spent most of its cycle verifying document identifiers, locating historical runbooks, and confirming manager approvals before touching production environments. The objective was to build an autonomous operations agent that polls continuously, investigates with deterministic read-only checks, and communicates actionable context without waiting for a human prompt.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'An Amazon EventBridge rule fires every 60 seconds to invoke a Python 3.12 AWS Lambda worker. The agent queries the ticketing API for open items, deduplicates against DynamoDB state records, and routes each new ticket through Amazon Bedrock (Claude) for 15-category classification. When an order, purchase order, or shipment reference appears, a scoped read-only lookup retrieves current status, while Bedrock Knowledge Bases surfaces semantically similar resolved tickets and SOPs. The agent posts a structured comment containing classification confidence, relevant dashboard links, and a deep link into the AI chat widget.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'Autonomous provisioning is the highest-risk surface in any operations agent. To prevent prompt injection or premature privilege grants, the ticket agent cannot mutate IAM or database roles directly from ticket text alone. Instead, DynamoDB tracks a strict state machine requiring explicit approval markers, verified approver metadata, and idempotency keys. Read-only ERP credentials are fetched from Secrets Manager inside isolated execution paths, and every automated action writes an immutable audit trail.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'Polling every 60 seconds trades sub-second immediacy for simplicity and zero webhook infrastructure, which is well matched to operational queues. Rate limits on ticketing APIs or transient Bedrock throttling are absorbed via exponential backoff and DynamoDB conditional writes. If Bedrock is degraded, the agent still posts a fallback diagnostic comment with raw KB matches rather than dropping the ticket.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'By resolving standard queries on the first pass and automating post-approval provisioning across ERP responsibilities, analytics warehouses, and APEX accounts, the agent cuts mean time to first response dramatically. Combined with the broader 13-app platform running near $150 per month, it returns over 200 engineering hours monthly while keeping configuration changes—rosters, keywords, and thresholds—inside DynamoDB.'
+          }
+        ]
       },
       {
         id: 'db-monitor',
         title: 'Two-Lambda AI Database Monitor',
         category: 'tuning',
         label: 'DB & TUNING',
-        summary: 'Separates natural-language SQL generation/explanation (non-VPC AI Lambda) from read-only Oracle V$SQL/ASH execution (VPC DB Lambda).',
         flow: 'POST /ai/generate-sql -> GET /runsql (VPC) -> POST /ai/explain',
-        outcome: 'Zero DB credentials in AI tier; sub-second root-cause explanations.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Diagnosing intermittent database slowdowns—such as evening batch contention or sudden wait-class spikes—usually requires stitching together active session history, SQL text, and execution statistics across multiple consoles. On-call engineers often lose 20 to 40 minutes translating an incident question into the right diagnostic query. Giving a single LLM-backed service broad network and database access, however, creates unacceptable blast radius.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'The Two-Lambda pattern separates reasoning from database execution across an HTTP API Gateway behind CloudFront and VPN-restricted WAF rules. Step one sends the operator question to the AI Lambda (outside the VPC), where Bedrock drafts a read-only diagnostic query targeting session and wait views. Step two sends an encoded query to the DB Lambda (inside the VPC), which validates read-only constraints, pulls credentials from Secrets Manager, and executes against Oracle. Step three returns the telemetry to the AI Lambda to synthesize a plain-English root-cause narrative.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'Architectural enforcement replaces policy promises: the AI Lambda has zero VPC network attachments and zero database IAM permissions, while the DB Lambda has zero Bedrock permissions and uses read-only credentials. Even if a prompt convinces the model to emit a mutating statement, the DB layer rejects non-read-only verbs and restricts queries to approved diagnostic schemas.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'Splitting the workflow into three explicit calls adds minor round-trip overhead compared to a monolithic server, yet it eliminates NAT-gateway bottlenecks on LLM calls and makes every SQL artifact inspectable before execution. Schema drift or unfamiliar custom views can occasionally produce overly broad predicates, so the UI surfaces the generated SQL alongside the explanation for rapid operator verification.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'Operators move from raw wait-event dumps to correlated bottleneck summaries in seconds, accelerating handoffs during peak supply chain windows. Because the frontend is a single static file cached on S3 and CloudFront, UI fixes ship without container rebuilds or downtime.'
+          }
+        ]
       },
       {
         id: 'conc-tuner',
         title: 'Concurrent Program Performance Tuner',
         category: 'tuning',
         label: 'DB & TUNING',
-        summary: 'Resolves concurrent program executables, locates child SQL across v$sql/ASH, skips PL/SQL wrappers, captures DBMS_XPLAN plans, and requests Bedrock index/rewrite plans.',
         flow: 'Executable -> Child SQL (3 strategies) -> DBMS_XPLAN -> Bedrock Index/Rewrite',
-        outcome: 'Actionable CREATE INDEX and SQL rewrite recommendations.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Long-running ERP concurrent programs frequently wrap dozens of SQL statements inside PL/SQL packages. Naive profilers stop at the outer anonymous block, leaving DBAs to manually correlate request IDs, cursor child numbers, and execution plans before proposing an index or rewrite. In high-volume inventory and order workflows, one regressed plan can cascade into queue backlogs.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'When an engineer selects a slow program in the tuner dashboard, the backend resolves its executable metadata from concurrent program tables and applies three SQL-discovery strategies: matching action identifiers to request IDs, correlating package names in shared SQL areas, and scanning active session history for historical runs. It explicitly filters out PL/SQL wrappers, captures execution plans via cursor display utilities with predicate fallbacks, and packages the plans, bind context, and runtime stats for Bedrock.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'All dictionary and performance-view queries run through parameterized, read-only DB Lambda paths scoped to approved monitoring roles. Prompt payloads are sanitized to strip sensitive literals while preserving selectivity cues, cardinality estimates, and access paths needed for accurate optimizer analysis.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'Aged-out cursors can drop out of memory-resident plan caches, so falling back to historical sampling preserves visibility at the cost of coarser plan granularity. LLM-generated DDL suggestions are always treated as advisory drafts—never auto-applied—requiring DBA review for index write amplification, locking windows, and partition alignment.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'Engineers receive concrete composite index candidates, predicate rewrites, and parameter hypotheses in one structured review rather than spending hours grepping trace files. Over time, recurring findings feed back into engineering runbooks and regression checklists.'
+          }
+        ]
       },
       {
         id: 'rag-kb',
         title: 'Enterprise RAG & Supply Chain Chat',
         category: 'agents',
         label: 'AI AGENT',
-        summary: 'Chunked Oracle-to-S3 ingestion powering Bedrock Knowledge Bases (63 docs + 18K tickets) and live order/inventory lookup inside a CloudFront chat widget.',
         flow: 'Oracle/Docs -> S3 Chunking -> Bedrock KB -> Chat Widget -> Ticket Transcript',
-        outcome: 'Self-service SOP and status resolution with full audit trail.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Institutional knowledge in enterprise operations is split between static wikis, thousands of resolved incident threads, and live transactional tables. Traditional keyword search misses operational nuance, while standalone chatbots hallucinate ERP statuses or invent policy steps. Users needed a grounded conversational interface embedded directly inside support workflows.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'Scheduled extraction and chunking pipelines stage sanitized documentation and historical ticket corpora in S3 on a recurring sync cadence to power Bedrock Knowledge Bases. At query time, the chat widget pairs retrieved SOP passages with live, read-only supply chain lookups—such as order state, procurement status, or on-hand balances—and can post the full transcript back to the originating ticket for auditability.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'Edge access is gated behind VPN-aware WAF policies and authenticated sessions, while retrieval filters enforce document boundaries. Live database lookups remain strictly read-only and separate from model inference, preventing ungrounded tool calls from leaking internal configuration secrets.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'Periodic knowledge-base syncs trade real-time wiki edits for predictable indexing costs and ingestion stability. Chunking long runbooks risks severing prerequisite tables from caveats, so metadata tagging and citation previews remain visible so engineers can verify the exact source before acting.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'Deflects repetitive status and how-to inquiries away from on-call queues while preserving full context inside the ticket record. Zero custom embedding clusters or GPU servers are maintained, keeping total platform economics tightly controlled.'
+          }
+        ]
       },
       {
         id: 'sql-deploy',
         title: 'Multi-Commit SQL Deployment Pipeline',
         category: 'pipelines',
         label: 'PIPELINES & CI/CD',
-        summary: 'Automated CodeCommit, CodeBuild, CodePipeline, S3, and EC2 workflow routing schema-scoped scripts with deployment tracking tables and MCM visibility.',
         flow: 'CodeCommit -> CodeBuild -> S3 Staging -> EC2 Schema Router -> MCM Audit',
-        outcome: 'Repeatable, auditable schema rollouts across environments.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Database schema and application changes across multi-module ERP estates fail most often from ordering mistakes: commits applied out of sequence, scripts routed to the wrong schema, or missing deployment audit records. Manual SQL*Plus execution creates drift between source repositories and production tracking tables.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'Commits pushed to CodeCommit trigger CodePipeline and CodeBuild stages that validate artifact structure, package multi-commit change sets, and stage them in S3. An orchestrated EC2 execution runner routes scripts by target schema convention, enforces transactional logging, and updates deployment tracking tables surfaced in the MCM operations dashboard.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'Deployment credentials are isolated from read-only monitoring roles and injected via managed secret stores during approved pipeline runs. Artifact checksums and commit SHAs tie every database change back to an author, pull request, and release window.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'A non-idempotent DDL script mid-batch can halt a release and require targeted rollback or forward-fix scripts rather than blind retries. Routing via explicit schema conventions favors clarity and auditability over opaque ORM migrations, which suits legacy enterprise estates.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'Replaces ad-hoc terminal sessions with repeatable, traceable releases and real-time rollout visibility. Post-deployment verification feeds directly into incident correlation so regressions are isolated to exact commits.'
+          }
+        ]
       },
       {
         id: 'canary-waf',
         title: 'VPN-Gated API Canaries & Alerting',
         category: 'pipelines',
         label: 'PIPELINES & CI/CD',
-        summary: 'Monitors 33 API endpoints via CloudWatch Synthetics with DynamoDB-driven alert rules, WAF VPN IP allowlisting, and SNS routing to email, tickets, and Slack.',
         flow: 'Synthetics (33, 5m) -> DynamoDB Rules -> SNS -> SIM Ticket / Slack #infra-team',
-        outcome: 'Proactive outage detection at ~$30/mo synthetic spend.'
+        sections: [
+          {
+            heading: '1. Executive Context & Problem',
+            text: 'Internal operations APIs and dashboards can degrade silently due to expired certificates, upstream auth shifts, or regional throttling long before users file high-severity tickets. Hardcoding alert thresholds and routing lists inside application code slows incident response during roster rotations.'
+          },
+          {
+            heading: '2. Architecture & Data Flow',
+            text: 'CloudWatch Synthetics probes 33 API endpoints on a 5-minute cadence while AWS WAF restricts external edge traffic to authorized VPN ranges. Alert evaluation reads dynamic rules and escalation rosters from DynamoDB, publishing anomalies to SNS topics that fan out to email, automated incident tickets, and dedicated Slack channels.'
+          },
+          {
+            heading: '3. Security & Isolation Boundaries',
+            text: 'TLS termination via ACM, VPN IP allowlisting at WAF, and least-privilege canary identities prevent unauthenticated probing while still verifying real end-to-end availability. Secrets used by synthetic checks are rotated independently from production operator credentials.'
+          },
+          {
+            heading: '4. Failure Modes & Tradeoffs',
+            text: 'Five-minute synthetic intervals balance detection speed against canary spend (~$30/month), accepting up to a few minutes of detection lag for non-sub-second internal tools. Deduplication windows prevent alert storms when a shared upstream dependency flaps.'
+          },
+          {
+            heading: '5. Quantified Impact & Operations',
+            text: 'Turns silent API failures into actionable, routed incidents with immediate context for the on-call engineer. Config-over-code rules in DynamoDB let leads adjust noise thresholds in seconds without opening a CI/CD pull request.'
+          }
+        ]
       }
     ];
 
+    const BLOG_NOTES = {
+      'vpc-split': {
+        tag: 'ARCHITECTURE',
+        title: 'Why We Split VPC DB Queries from Bedrock',
+        body: [
+          'Putting an LLM orchestrator inside a private VPC to reach an ERP database often forces every Bedrock request through NAT gateways or interface endpoints, complicating latency and IAM boundaries.',
+          'By separating the AI Lambda (no VPC, Bedrock IAM only) from the DB Lambda (VPC-attached, read-only Secrets Manager credentials, no Bedrock access), neither tier can overreach even if a prompt or payload is malformed.'
+        ]
+      },
+      'approval-agent': {
+        tag: 'AGENTS',
+        title: 'Approval-Aware Ticket Provisioning',
+        body: [
+          'Autonomous agents should investigate immediately but mutate privileges only after explicit state transitions.',
+          'Persisting ticket lifecycle state in DynamoDB lets the 60-second poller distinguish initial triage comments from verified manager approvals before invoking provisioning routines.'
+        ]
+      },
+      'sql-plans': {
+        tag: 'PERFORMANCE',
+        title: 'Skipping PL/SQL Wrappers for Real Plans',
+        body: [
+          'When a concurrent program runs slow, the top-level PL/SQL call rarely reveals the bottleneck. Correlating request IDs, package names, and active session samples surfaces the actual child SQL.',
+          'Pairing cursor execution plans with Bedrock reduces manual triage from hours of trace-file inspection to a targeted review of indexes and predicates.'
+        ]
+      }
+    };
+
     const grid = document.getElementById('projectsGrid');
     const modal = document.getElementById('projectModal');
+    const modalBody = document.getElementById('modalBody');
+    const toggleBtn = document.getElementById('toggleEssayMode');
+    let activeProject = null;
+    let essayMode = false;
+
+    function countWords(proj) {
+      return proj.sections.map(s => s.text).join(' ').trim().split(/\s+/).length;
+    }
+
+    function renderModalContent() {
+      if (!activeProject) return;
+      const words = countWords(activeProject);
+      const mins = Math.max(1, Math.round(words / 200));
+      document.getElementById('modalMetrics').textContent = `${words} words · ~${mins} min read`;
+      toggleBtn.textContent = essayMode ? '5 Sections' : 'Full Essay';
+
+      if (essayMode) {
+        const fullText = activeProject.sections.map(s => s.text).join('\n\n');
+        modalBody.innerHTML = fullText.split('\n\n').map(p => `<p>${p}</p>`).join('');
+      } else {
+        modalBody.innerHTML = activeProject.sections.map(s => `
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
+            <h4 class="font-mono text-xs font-semibold text-emerald-400 uppercase">${s.heading}</h4>
+            <p>${s.text}</p>
+          </div>
+        `).join('');
+      }
+    }
 
     function renderProjects(filter = 'all') {
       const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
-      grid.innerHTML = items.map(p => `
-        <button type="button" data-id="${p.id}"
-          class="project-card text-left p-5 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
-          <div class="text-xs font-mono text-emerald-400">${p.label}</div>
-          <h3 class="text-lg font-bold text-white">${p.title}</h3>
-          <p class="text-sm text-slate-400 line-clamp-3">${p.summary}</p>
-          <div class="text-xs font-mono text-emerald-300/90 pt-1">Inspect flow -&gt;</div>
-        </button>
-      `).join('');
+      grid.innerHTML = items.map(p => {
+        const words = countWords(p);
+        const mins = Math.max(1, Math.round(words / 200));
+        return `
+          <button type="button" data-id="${p.id}"
+            class="project-card text-left p-5 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="text-emerald-400">${p.label}</span>
+              <span class="text-slate-400">${words}w · ${mins}m</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">${p.title}</h3>
+            <p class="text-sm text-slate-400 line-clamp-3">${p.sections[0].text}</p>
+            <div class="text-xs font-mono text-emerald-300/90 pt-1">Read architect brief -&gt;</div>
+          </button>
+        `;
+      }).join('');
 
       grid.querySelectorAll('.project-card').forEach(btn => {
         btn.addEventListener('click', () => {
-          const proj = PROJECTS.find(x => x.id === btn.dataset.id);
-          if (!proj) return;
-          document.getElementById('modalCategory').textContent = proj.label;
-          document.getElementById('modalTitle').textContent = proj.title;
-          document.getElementById('modalSummary').textContent = proj.summary;
-          document.getElementById('modalFlow').textContent = proj.flow;
-          document.getElementById('modalOutcome').textContent = 'Impact: ' + proj.outcome;
+          activeProject = PROJECTS.find(x => x.id === btn.dataset.id);
+          if (!activeProject) return;
+          essayMode = false;
+          document.getElementById('modalCategory').textContent = activeProject.label;
+          document.getElementById('modalTitle').textContent = activeProject.title;
+          document.getElementById('modalFlow').textContent = activeProject.flow;
+          renderModalContent();
           modal.classList.remove('hidden');
         });
       });
     }
+
+    toggleBtn.addEventListener('click', () => {
+      essayMode = !essayMode;
+      renderModalContent();
+    });
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -417,9 +625,28 @@
       });
     });
 
+    const blogModal = document.getElementById('blogModal');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const note = BLOG_NOTES[card.dataset.blog];
+        if (!note) return;
+        document.getElementById('blogTag').textContent = note.tag;
+        document.getElementById('blogTitle').textContent = note.title;
+        document.getElementById('blogContent').innerHTML = note.body.map(p => `<p>${p}</p>`).join('');
+        blogModal.classList.remove('hidden');
+      });
+    });
+
     document.getElementById('closeModal').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('closeBlogModal').addEventListener('click', () => blogModal.classList.add('hidden'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.add('hidden'); });
+    blogModal.addEventListener('click', e => { if (e.target === blogModal) blogModal.classList.add('hidden'); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        modal.classList.add('hidden');
+        blogModal.classList.add('hidden');
+      }
+    });
 
     const menuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
