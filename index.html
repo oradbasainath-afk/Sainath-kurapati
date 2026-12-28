@@ -1,17 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sainath Kurapati — AI Systems &amp; Cloud Data Engineer</title>
-  <meta name="description" content="Public AI Engineering Portfolio and Technical Blog of Sainath Kurapati. Enterprise supply chain systems, Oracle 19c / EBS 12.2 modernization, AWS cloud data pipelines, and production Generative AI (RAG, Amazon Bedrock, Amazon Q Business)." />
-
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
+  <title>Sainath Kurapati — AI Operations &amp; Cloud Systems Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,155 +12,53 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            accent: {
-              emerald: '#10b981',
-              cyan: '#06b6d4',
-            }
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
-    }
+    };
   </script>
-
   <style>
-    /* Subtle architectural dot/grid background */
-    .bg-grid-pattern {
-      background-size: 32px 32px;
-      background-image:
-        radial-gradient(circle, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    .bg-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .dark .bg-grid-pattern {
-      background-image:
-        radial-gradient(circle, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-    }
-
-    /* Ambient radial glow behind hero */
-    .hero-glow {
-      background:
-        radial-gradient(700px circle at 25% 15%, rgba(16, 185, 129, 0.14), transparent 60%),
-        radial-gradient(600px circle at 80% 10%, rgba(6, 182, 212, 0.10), transparent 55%);
-    }
-
-    /* Glassmorphism utility */
     .glass-card {
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(16, 185, 129, 0.65);
-    }
-
-    /* Smooth Modal Transitions */
-    .modal-backdrop {
-      transition: opacity 0.22s ease, visibility 0.22s ease;
-    }
-    .modal-panel {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-    }
-    .modal-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .modal-hidden .modal-panel {
-      transform: translateY(18px) scale(0.98);
-      opacity: 0;
-    }
-
-    /* Syntax highlighting tokens for blog code blocks */
-    .tok-kw { color: #34d399; font-weight: 500; }
-    .tok-str { color: #67e8f9; }
-    .tok-cmt { color: #64748b; font-style: italic; }
-    .tok-fn { color: #a5b4fc; }
-    .tok-num { color: #fbbf24; }
   </style>
 </head>
+<body class="bg-[#070b14] text-slate-100 bg-grid min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-<body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-300">
-
-  <!-- Ambient Background Layers -->
-  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
-  <div class="fixed inset-0 hero-glow pointer-events-none z-0"></div>
-
-  <!-- ========================================================= -->
-  <!-- 1. STICKY NAVIGATION BAR                                  -->
-  <!-- ========================================================= -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 glass-card">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo "SK." with live status indicator -->
-      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-          SK.
-          <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 border-2 border-white dark:border-[#070b14]"></span>
-          </span>
-        </div>
-        <div class="hidden sm:flex flex-col leading-tight">
-          <span class="font-semibold tracking-tight text-slate-900 dark:text-white text-sm">Sainath Kurapati</span>
-          <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Open to AI &amp; Cloud Collabs</span>
-        </div>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b14]/90 glass-card">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-mono font-bold text-lg tracking-tight text-white">
+        <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">SK.</span>
+        <span class="hidden sm:inline text-sm font-normal text-slate-400">AI Ops &amp; EBS</span>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
-        <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">About</a>
-        <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Projects</a>
-        <a href="#architecture" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Architecture</a>
-        <a href="#blog" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Blog</a>
-        <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#about" class="hover:text-emerald-400 transition">About</a>
+        <a href="#projects" class="hover:text-emerald-400 transition">Projects (6)</a>
+        <a href="#architecture" class="hover:text-emerald-400 transition">Architecture</a>
+        <a href="#apps" class="hover:text-emerald-400 transition">13 Apps</a>
+        <a href="#blog" class="hover:text-emerald-400 transition">Blog</a>
+        <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
       </nav>
 
-      <!-- Right Actions: Theme Toggle & Resume CTA -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggle" type="button" aria-label="Toggle color theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-all">
-          <!-- Sun icon (visible in dark mode) -->
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5"></circle>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-          </svg>
-          <!-- Moon icon (visible in light mode) -->
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <button type="button" onclick="openResumeNotice()"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-700 dark:text-emerald-300 hover:text-white text-xs font-mono font-semibold transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-          Resume / CV
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/oradbasainath-afk/Sainath-kurapati/tree/main/ai-ops-platform"
+           target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center px-3 py-2 rounded-xl text-xs font-mono border border-slate-700 text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition">
+          Docs Repo
+        </a>
         <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition">
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
           Resume / CV
         </a>
-
-        <!-- Mobile Menu Toggle -->
         <button id="mobileMenuBtn" type="button" aria-label="Open menu"
-          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300">
+          class="md:hidden p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 text-slate-300">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -176,817 +66,367 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070b14]/95 glass-card px-4 py-3 space-y-1">
-      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
-      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
-      <a href="#architecture" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Architecture</a>
-      <a href="#blog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Blog</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
-      <button type="button" onclick="openResumeNotice()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">Resume / CV</button>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#070b14]/95 px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">About</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Projects (6)</a>
+      <a href="#architecture" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Architecture</a>
+      <a href="#apps" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">13 Apps</a>
+      <a href="#blog" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Blog</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-slate-800">Contact</a>
+      <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+         class="block w-full text-left px-3 py-2 rounded-lg text-sm font-mono font-semibold text-emerald-400 hover:bg-emerald-500/10">Resume / CV</a>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
 
-    <!-- ========================================================= -->
-    <!-- 2. HERO SECTION                                           -->
-    <!-- ========================================================= -->
-    <section id="about" class="pt-14 pb-14 sm:pt-24 sm:pb-16">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Sainath Kurapati • Public Engineering Portfolio
-        </div>
+    <!-- Hero & Metrics -->
+    <section id="about" class="space-y-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        Autonomous AI Operations &bull; AWS Bedrock &bull; Oracle EBS 12.2 / 19c
+      </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-          AI Systems &amp;
-          <span class="bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 bg-clip-text text-transparent">
-            Cloud Data Engineer
-          </span>
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
+          Sainath Kurapati
         </h1>
-
-        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-          Specializing in <strong class="font-semibold text-slate-900 dark:text-white">enterprise supply chain systems</strong>,
-          <strong class="font-semibold text-slate-900 dark:text-white">Oracle 19c / EBS 12.2 modernization</strong>,
-          AWS cloud data pipelines, and production <strong class="font-semibold text-slate-900 dark:text-white">Generative AI</strong>
-          (<span class="font-mono text-sm text-emerald-600 dark:text-emerald-400">RAG</span>,
-          <span class="font-mono text-sm text-cyan-600 dark:text-cyan-400">Amazon Bedrock</span>,
-          <span class="font-mono text-sm text-emerald-600 dark:text-emerald-400">Amazon Q Business</span>).
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
+          Enterprise Systems &amp; AI Operations Engineer building serverless AWS platforms powered by
+          <span class="text-emerald-300 font-medium">Amazon Bedrock (Claude)</span> with zero model fine-tuning—automating
+          ticket triage, SQL diagnostics, performance tuning, and supply chain visibility.
         </p>
+      </div>
 
-        <!-- Primary Hero CTAs -->
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#projects"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white text-sm font-semibold shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
-            Explore Projects
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M5 12h14M12 5l7 7-7 7"></path>
-            </svg>
-          </a>
-          <a href="#blog"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 glass-card hover:border-cyan-500/50 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-all hover:-translate-y-0.5">
-            Read Engineering Notes
-          </a>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-mono font-bold text-white">1,500+</div>
+          <div class="text-xs text-slate-400 mt-1">Tickets / month triaged</div>
         </div>
-
-        <!-- Social Icon Links -->
-        <div class="mt-7 flex flex-wrap items-center gap-5 text-sm font-mono text-slate-600 dark:text-slate-400">
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            GitHub
-          </a>
-          <button type="button" onclick="copyEmail()"
-            class="inline-flex items-center gap-2 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            Email
-          </button>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-mono font-bold text-emerald-400">33</div>
+          <div class="text-xs text-slate-400 mt-1">API endpoints monitored</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-mono font-bold text-white">~$150/mo</div>
+          <div class="text-xs text-slate-400 mt-1">13 serverless apps run rate</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-mono font-bold text-emerald-400">200+ hrs</div>
+          <div class="text-xs text-slate-400 mt-1">Saved monthly (~100x ROI)</div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 3. CORE TECH STACK & METRICS STRIP                        -->
-    <!-- ========================================================= -->
-    <section class="pb-16 border-b border-slate-200/70 dark:border-slate-800/80">
-      <!-- Visual Key Stats Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div class="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/50 glass-card hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 font-mono text-xs uppercase tracking-wider mb-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-            </svg>
-            Focus Area 01
-          </div>
-          <div class="text-lg font-bold text-slate-900 dark:text-white">Enterprise RAG Pipelines</div>
-          <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Section-aware chunking, metadata filtering &amp; OIDC/SSO access control.</p>
+    <!-- 6 Projects -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Projects &amp; AI Systems (6)</h2>
+          <p class="text-sm text-slate-400 mt-1">Click any card to inspect architecture flow, design tradeoffs, and operational impact.</p>
         </div>
-
-        <div class="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/50 glass-card hover:border-cyan-500/40 transition-colors">
-          <div class="flex items-center gap-2.5 text-cyan-600 dark:text-cyan-400 font-mono text-xs uppercase tracking-wider mb-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-            </svg>
-            Focus Area 02
-          </div>
-          <div class="text-lg font-bold text-slate-900 dark:text-white">AWS + Oracle Integration</div>
-          <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Bridging EBS 12.2 / 19c ERP workloads to S3, Glue &amp; Redshift.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/50 glass-card hover:border-emerald-500/40 transition-colors">
-          <div class="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 font-mono text-xs uppercase tracking-wider mb-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            Focus Area 03
-          </div>
-          <div class="text-lg font-bold text-slate-900 dark:text-white">Automated CI/CD &amp; SQL</div>
-          <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Schema-routed CodePipeline automation with Bedrock risk summaries.</p>
+        <div id="filterBar" class="flex flex-wrap gap-2 text-xs font-mono">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">All (6)</button>
+          <button data-filter="agents" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700">AI Agents</button>
+          <button data-filter="tuning" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700">DB &amp; Tuning</button>
+          <button data-filter="pipelines" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700">Pipelines &amp; CI/CD</button>
         </div>
       </div>
 
-      <!-- Crisp Pill Badges -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Full Platform Architecture Section -->
+    <section id="architecture" class="space-y-8">
       <div>
-        <p class="text-[11px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">Core Technologies</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-emerald-500/25 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300">Amazon Bedrock</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-cyan-500/25 bg-cyan-500/5 text-cyan-700 dark:text-cyan-300">Amazon Q Business</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">RAG &amp; Vector Chunking</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">AWS Glue &amp; Lambda</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">Oracle 19c / EBS 12.2</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">Redshift</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">Python &amp; SQL</span>
-          <span class="px-3 py-1.5 rounded-full text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">CI/CD Automation</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 4. FILTERABLE AI PROJECTS & CASE STUDIES                  -->
-    <!-- ========================================================= -->
-    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200/70 dark:border-slate-800/80">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">Case Studies</p>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">AI Projects &amp; Systems</h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-xl">
-            Sanitized public case studies highlighting architecture, engineering tradeoffs, and measurable outcomes. Select any card to view its full flow diagram.
-          </p>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
-          <button type="button" data-filter="All" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-emerald-500 text-white shadow-sm shadow-emerald-500/20">All</button>
-          <button type="button" data-filter="Generative AI & RAG" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50">Generative AI &amp; RAG</button>
-          <button type="button" data-filter="Data Pipelines" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50">Data Pipelines</button>
-          <button type="button" data-filter="Automation" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50">Automation</button>
-        </div>
-      </div>
-
-      <!-- Project Cards Grid -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Rendered dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- REFERENCE ARCHITECTURE SNAPSHOT                           -->
-    <!-- ========================================================= -->
-    <section id="architecture" class="py-16 sm:py-20 border-b border-slate-200/70 dark:border-slate-800/80">
-      <div class="mb-8">
-        <p class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">Blueprint</p>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Reference Enterprise AI Architecture</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-          A vendor-safe blueprint showing how legacy ERP databases, cloud data lakes, and identity-aware Generative AI layers connect cleanly in production.
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">AI Operations Platform — Architecture</h2>
+        <p class="text-sm text-slate-400 mt-1">
+          Five core principles, Two-Lambda isolation, ticket lifecycle, and sanitized cost/ROI breakdown.
         </p>
       </div>
 
-      <div class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/50 glass-card overflow-x-auto">
-        <div class="min-w-[680px] flex items-center justify-between gap-3">
-          <!-- Layer 1 -->
-          <div class="flex-1 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">01 / Source</div>
-            <div class="font-semibold text-sm text-slate-900 dark:text-white">Oracle 19c / EBS 12.2</div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Sanitized views, batch extracts &amp; operational docs</p>
-          </div>
-
-          <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-
-          <!-- Layer 2 -->
-          <div class="flex-1 p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 mb-2">02 / Ingest &amp; Prep</div>
-            <div class="font-semibold text-sm text-slate-900 dark:text-white">S3 + Glue + Lambda</div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Section-aware chunking, PII redaction &amp; metadata</p>
-          </div>
-
-          <svg class="w-5 h-5 text-cyan-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-
-          <!-- Layer 3 -->
-          <div class="flex-1 p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/5">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-cyan-500 mb-2">03 / AI &amp; Retrieval</div>
-            <div class="font-semibold text-sm text-slate-900 dark:text-white">Bedrock / Amazon Q</div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Citation-backed RAG, structured summaries &amp; ACLs</p>
-          </div>
-
-          <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-
-          <!-- Layer 4 -->
-          <div class="flex-1 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">04 / Consumption</div>
-            <div class="font-semibold text-sm text-slate-900 dark:text-white">OIDC/SSO &amp; BI</div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Chat assistant, release insights &amp; QuickSight</p>
-          </div>
+      <!-- 5 Architecture Principles -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-xs font-mono text-emerald-400">01 &bull; SERVERLESS-FIRST</div>
+          <p class="text-xs text-slate-300 mt-2">Lambda-native execution; zero servers to patch or scale.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-xs font-mono text-emerald-400">02 &bull; TWO-LAMBDA</div>
+          <p class="text-xs text-slate-300 mt-2">VPC DB Lambda isolated from non-VPC Bedrock AI Lambda.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-xs font-mono text-emerald-400">03 &bull; SINGLE-PAGE UI</div>
+          <p class="text-xs text-slate-300 mt-2">Self-contained HTML/CSS/JS dashboards on S3/CloudFront.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-xs font-mono text-emerald-400">04 &bull; STATELESS AI</div>
+          <p class="text-xs text-slate-300 mt-2">Zero fine-tuning; prompts + KB + model-string swaps.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-xs font-mono text-emerald-400">05 &bull; CONFIG OVER CODE</div>
+          <p class="text-xs text-slate-300 mt-2">Rosters, routing keywords, and alert rules in DynamoDB.</p>
         </div>
       </div>
-    </section>
 
-    <!-- ========================================================= -->
-    <!-- 5. TECHNICAL BLOG / ENGINEERING NOTES SECTION             -->
-    <!-- ========================================================= -->
-    <section id="blog" class="py-16 sm:py-20 border-b border-slate-200/70 dark:border-slate-800/80">
-      <div class="mb-10">
-        <p class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">Editorial</p>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Engineering Notes</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-xl">
-          Practical write-ups on enterprise RAG design, serverless AI guardrails in CI/CD, and modernizing legacy Oracle workloads.
-        </p>
-      </div>
+      <!-- Layered Diagram & Security Boundary -->
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+          <h3 class="text-sm font-mono font-semibold text-emerald-300 uppercase">Layered Platform &amp; Ticket Flow</h3>
+          <pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">Interfaces (Chat, Slack, 7 Dashboards, SIM Comments)
+  -&gt; CloudFront + ACM + WAF (VPN IPs Only)
+  -&gt; API Gateway HTTP APIs (7) + Lambda URLs
+  -&gt; Compute: AI Agents | Dashboards | Self-Service | Canaries
+  -&gt; Bedrock (Claude Haiku/Sonnet) + KB (63 docs, 18K tickets)
+  -&gt; Data: Oracle EBS (21 custom schemas), DynamoDB (8), Redshift, S3
+  -&gt; EventBridge (1m poll, 2m triage, 1h cache, 7d KB) + SNS</pre>
+        </div>
 
-      <div id="blogGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Rendered dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 6. CONTACT / FOOTER SECTION                               -->
-    <!-- ========================================================= -->
-    <footer id="contact" class="py-14 sm:py-16">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 glass-card p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <span class="inline-block text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-2">Connect</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Let's build resilient AI &amp; data systems</h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-lg">
-            Recruiters, hiring managers, and fellow engineers—feel free to reach out to discuss enterprise RAG, AWS automation, Oracle modernization, or technical collaborations.
+        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+          <h3 class="text-sm font-mono font-semibold text-emerald-300 uppercase">Security Boundary (Zero-Overlap Split)</h3>
+          <pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">Internet -&gt; CloudFront + ACM -&gt; WAF (VPN Only) -&gt; API Gateway
+  ├── AI Lambda (NO VPC): Bedrock IAM role, ZERO DB access
+  └── DB Lambda (IN VPC): Read-only Oracle via Secrets Manager,
+                          ZERO Bedrock access</pre>
+          <p class="text-xs text-slate-400">
+            Ticket lifecycle: Classify (15 types) -&gt; Auto-query / KB -&gt; Comment + Chat link -&gt; Manager approval -&gt; Auto-provision -&gt; WBR/MBR analytics.
           </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" onclick="copyEmail()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            Copy Email
-          </button>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-colors">
-            LinkedIn
-          </a>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-cyan-500/50 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-colors">
-            GitHub
-          </a>
-        </div>
       </div>
 
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-        <p>© <span id="year"></span> Sainath Kurapati. All case studies sanitized for public portfolio use.</p>
-        <p>Single-file HTML • GitHub Pages ready</p>
-      </div>
-    </footer>
-  </main>
-
-  <!-- ========================================================= -->
-  <!-- PROJECT CASE STUDY MODAL                                  -->
-  <!-- ========================================================= -->
-  <div id="projectModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <div class="modal-panel w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] shadow-2xl">
-      <!-- Sticky Header -->
-      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b1120]/95 glass-card">
-        <div>
-          <span id="pmCategory" class="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2"></span>
-          <h3 id="pmTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+      <!-- Monthly Cost Breakdown -->
+      <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-mono font-semibold text-white uppercase">Monthly Cost &amp; ROI Breakdown</h3>
+          <span class="text-xs font-mono text-emerald-400">Total ~$150/mo &bull; 200+ hrs saved = $15,000/mo @ $75/hr</span>
         </div>
-        <button type="button" onclick="closeModal('projectModal')" aria-label="Close project modal"
-          class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Body -->
-      <div class="p-5 sm:p-6 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Problem</h4>
-            <p id="pmProblem" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-          <div class="p-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">Solution</h4>
-            <p id="pmSolution" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-        </div>
-
-        <!-- Inline Visual SVG/HTML Architecture Flow Diagram -->
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Architecture Flow Diagram</h4>
-          <div id="pmArch" class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 overflow-x-auto">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl border border-amber-500/20 bg-amber-500/5">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Key Tradeoffs</h4>
-            <ul id="pmTradeoffs" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
-          </div>
-          <div class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Measurable Outcome</h4>
-            <ul id="pmOutcome" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Tech Stack</h4>
-          <div id="pmStack" class="flex flex-wrap gap-2"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2 pr-4">Bedrock</th>
+                <th class="py-2 pr-4">Lambda</th>
+                <th class="py-2 pr-4">Synthetics (33)</th>
+                <th class="py-2 pr-4">DynamoDB (8)</th>
+                <th class="py-2 pr-4">WAF (7)</th>
+                <th class="py-2 pr-4">S3/CF + APIGW</th>
+                <th class="py-2">Other</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-200">
+              <tr>
+                <td class="py-2 pr-4">~$60</td>
+                <td class="py-2 pr-4">~$30</td>
+                <td class="py-2 pr-4">~$30</td>
+                <td class="py-2 pr-4">~$10</td>
+                <td class="py-2 pr-4">~$7</td>
+                <td class="py-2 pr-4">~$10</td>
+                <td class="py-2">~$3</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ========================================================= -->
-  <!-- BLOG ARTICLE READER MODAL                                 -->
-  <!-- ========================================================= -->
-  <div id="blogModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
-    <div class="modal-panel w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] shadow-2xl">
-      <!-- Sticky Header -->
-      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b1120]/95 glass-card">
-        <div>
-          <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
-            <span id="bmTag" class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20"></span>
-            <span id="bmDate"></span>
-            <span id="bmReadTime"></span>
-          </div>
-          <h3 id="bmTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+    <!-- 13-Application Inventory -->
+    <section id="apps" class="space-y-4">
+      <h2 class="text-2xl font-bold text-white">13-Application Inventory</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-400">AI AGENTS (4)</div>
+          <ul class="text-slate-300 space-y-1">
+            <li>Infra Agent (60s poll)</li>
+            <li>PCT Triage (2m poll)</li>
+            <li>Chat Agent (Widget)</li>
+            <li>Slack Bot (Events)</li>
+          </ul>
         </div>
-        <button type="button" onclick="closeModal('blogModal')" aria-label="Close article reader"
-          class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
-        </button>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-400">AI DASHBOARDS (4)</div>
+          <ul class="text-slate-300 space-y-1">
+            <li>DB Monitor (Two-Lambda)</li>
+            <li>MCM Deployment Tracker</li>
+            <li>Analytics (WBR/MBR)</li>
+            <li>Concurrent Perf Tuner</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-400">SELF-SERVICE (3)</div>
+          <ul class="text-slate-300 space-y-1">
+            <li>AccessHub Provisioning</li>
+            <li>Scheduler Controls</li>
+            <li>TDR Booking</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="font-mono text-xs text-emerald-400">MONITORING (2)</div>
+          <ul class="text-slate-300 space-y-1">
+            <li>API Canary (33 endpoints)</li>
+            <li>Alert Rules Engine</li>
+          </ul>
+        </div>
       </div>
+    </section>
 
-      <!-- Reader Body with TOC Strip -->
-      <div class="p-5 sm:p-8">
-        <div id="bmToc" class="mb-6 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-xs font-mono">
-          <!-- Table of contents populated via JS -->
-        </div>
-        <article id="bmContent" class="space-y-5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-          <!-- Populated via JS -->
+    <!-- Blog Notes -->
+    <section id="blog" class="space-y-4">
+      <h2 class="text-2xl font-bold text-white">Engineering Notes</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="text-xs font-mono text-emerald-400">ARCHITECTURE</div>
+          <h3 class="font-semibold text-white">Why We Split VPC DB Queries from Bedrock</h3>
+          <p class="text-xs text-slate-400">Keeping AI Lambda outside the VPC avoids NAT latency while enforcing zero database credentials in the LLM tier.</p>
+        </article>
+        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="text-xs font-mono text-emerald-400">AGENTS</div>
+          <h3 class="font-semibold text-white">Approval-Aware Ticket Provisioning</h3>
+          <p class="text-xs text-slate-400">Tracking multi-turn ticket state in DynamoDB to trigger EBS, Redshift, and APEX access only after manager sign-off.</p>
+        </article>
+        <article class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+          <div class="text-xs font-mono text-emerald-400">PERFORMANCE</div>
+          <h3 class="font-semibold text-white">Skipping PL/SQL Wrappers for Real Plans</h3>
+          <p class="text-xs text-slate-400">Matching child SQL via request_id and ASH before running DBMS_XPLAN.DISPLAY_CURSOR for actionable index advice.</p>
         </article>
       </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">Connect &amp; Review Artifacts</h2>
+        <p class="text-sm text-slate-400">Sanitized architecture docs, CV PDF, and GitHub repository links.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 text-sm font-mono">
+        <a href="./resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30">Download CV</a>
+        <a href="https://github.com/oradbasainath-afk/Sainath-kurapati" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:border-slate-500">GitHub Repo</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="max-w-xl w-full rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="modalCategory" class="text-xs font-mono text-emerald-400"></div>
+          <h3 id="modalTitle" class="text-xl font-bold text-white mt-1"></h3>
+        </div>
+        <button id="closeModal" type="button" class="text-slate-400 hover:text-white text-sm font-mono">ESC / Close</button>
+      </div>
+      <p id="modalSummary" class="text-sm text-slate-300 leading-relaxed"></p>
+      <pre id="modalFlow" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto"></pre>
+      <div id="modalOutcome" class="text-xs font-mono text-slate-300"></div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- TOAST NOTIFICATION                                        -->
-  <!-- ========================================================= -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-xl border border-emerald-500/30 bg-slate-900 text-white text-xs sm:text-sm font-mono shadow-xl flex items-center gap-2.5">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastMsg">Notification</span>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- APPLICATION DATA & INTERACTIVE LOGIC                      -->
-  <!-- ========================================================= -->
   <script>
-    // ---------- Data: 4 Sanitized AI & Cloud Case Studies ----------
     const PROJECTS = [
       {
-        id: 'enterprise-knowledge-rag',
-        category: 'Generative AI & RAG',
-        title: 'Enterprise Knowledge RAG Pipeline',
-        summary: 'Oracle-to-S3 automated extraction & intelligent chunking pipeline powering an OIDC/SSO-authenticated Amazon Q Business chatbot.',
-        problem: 'Supply chain and operations teams spent excessive time searching fragmented procedural runbooks, troubleshooting logs, and ERP reference tables across siloed repositories.',
-        solution: 'Engineered an automated Oracle-to-S3 extraction pipeline using Python to sanitize and semantically chunk structured and semi-structured documents with metadata tags, indexing them into Amazon Q Business behind OIDC/SSO authentication.',
-        architecture: [
-          { title: 'Oracle 19c / EBS', sub: 'Sanitized Extracts' },
-          { title: 'Python Chunker', sub: 'Metadata & Splits' },
-          { title: 'Amazon S3', sub: 'Encrypted Staging' },
-          { title: 'Amazon Q Business', sub: 'RAG + Doc ACLs' },
-          { title: 'OIDC / SSO UI', sub: 'Enterprise Users' }
-        ],
-        tradeoffs: [
-          'Selected scheduled incremental S3 syncs over real-time CDC to keep connector overhead predictable and audit logs simple.',
-          'Tuned overlapping section-aware chunks to eliminate broken procedural context without bloating token retrieval.'
-        ],
-        outcome: [
-          'Cut routine operational knowledge lookups from multi-document searches down to seconds with inline citations.',
-          'Enforced document-level access control via OIDC/SSO so users only retrieve records matching their entitlements.'
-        ],
-        stack: ['Amazon Q Business', 'Amazon S3', 'Python', 'Oracle 19c', 'OIDC / SSO', 'IAM']
+        id: 'ticket-agent',
+        title: 'Autonomous Ticket Resolution Agent',
+        category: 'agents',
+        label: 'AI AGENT',
+        summary: 'EventBridge-triggered Lambda (60s poll) that classifies 15 ticket categories via Bedrock, queries ERP status, searches KB, comments with chat links, and auto-provisions access upon manager approval.',
+        flow: 'EventBridge (60s) -> Classify (15) -> ERP/KB -> Comment -> Approval -> Provision',
+        outcome: '1,500+ monthly tickets automated with DynamoDB state tracking.'
       },
       {
-        id: 'llm-deployment-intelligence',
-        category: 'Generative AI & RAG',
-        title: 'LLM-Assisted Deployment Intelligence',
-        summary: 'Serverless AWS CodePipeline + Amazon Bedrock integration generating automated SQL deployment summaries, risk flags, and audit tracking.',
-        problem: 'During busy release windows, engineers and release managers had to manually inspect lengthy SQL diffs and execution logs to draft deployment summaries and flag risky DDL changes.',
-        solution: 'Attached an event-driven AWS Lambda trigger to CodePipeline that redacts sensitive values, invokes Amazon Bedrock with structured prompt templates, and emits concise summaries, risk flags, and audit entries.',
-        architecture: [
-          { title: 'CodePipeline', sub: 'Release Events' },
-          { title: 'AWS Lambda', sub: 'Diff Sanitization' },
-          { title: 'Amazon Bedrock', sub: 'LLM Analysis' },
-          { title: 'JSON Validator', sub: 'Risk Flag Rules' },
-          { title: 'Audit Store', sub: 'Ops Summary' }
-        ],
-        tradeoffs: [
-          'Ran LLM summarization asynchronously outside the critical deploy path so releases never stall on model latency.',
-          'Enforced deterministic regex redaction and strict JSON output schemas for reliable downstream parsing.'
-        ],
-        outcome: [
-          'Reduced manual release summary and risk-review prep time while standardizing reporting across teams.',
-          'Created a searchable, structured audit trail linking every deployment window to its automated risk assessment.'
-        ],
-        stack: ['Amazon Bedrock', 'AWS CodePipeline', 'AWS Lambda', 'Amazon S3', 'Python', 'Prompt Engineering']
+        id: 'db-monitor',
+        title: 'Two-Lambda AI Database Monitor',
+        category: 'tuning',
+        label: 'DB & TUNING',
+        summary: 'Separates natural-language SQL generation/explanation (non-VPC AI Lambda) from read-only Oracle V$SQL/ASH execution (VPC DB Lambda).',
+        flow: 'POST /ai/generate-sql -> GET /runsql (VPC) -> POST /ai/explain',
+        outcome: 'Zero DB credentials in AI tier; sub-second root-cause explanations.'
       },
       {
-        id: 'automated-sql-pipeline',
-        category: 'Automation',
-        title: 'Automated Multi-Schema SQL Deployment Pipeline',
-        summary: 'CI/CD orchestration using CodeCommit, CodeBuild, S3, and EC2 with schema-routed execution and automated tracking.',
-        problem: 'Manual promotion of interdependent Oracle SQL and PL/SQL scripts across dev, test, and prod introduced ordering errors, environment drift, and inconsistent execution logs.',
-        solution: 'Built a directory-driven CI/CD pipeline using CodeCommit, CodeBuild, S3, and a hardened EC2 runner that automatically detects target schemas from folder paths, validates scripts, executes in deterministic order, and archives logs.',
-        architecture: [
-          { title: 'CodeCommit', sub: 'Multi-Commit Push' },
-          { title: 'CodeBuild', sub: 'Lint & Route' },
-          { title: 'Amazon S3', sub: 'Versioned Bundle' },
-          { title: 'EC2 Runner', sub: 'SQL*Plus Exec' },
-          { title: 'Tracking Log', sub: 'Audit Archive' }
-        ],
-        tradeoffs: [
-          'Adopted directory conventions over manual manifest files to remove human configuration errors on every commit.',
-          'Enforced fail-fast SQL error halting to prevent partial schema states at the cost of requiring clean rollback scripts.'
-        ],
-        outcome: [
-          'Eliminated repetitive manual SSH script execution across non-production and production Oracle environments.',
-          'Delivered repeatable, auditable multi-commit deployments mapped 1-to-1 with Git commit history.'
-        ],
-        stack: ['AWS CodeCommit', 'CodeBuild', 'CodePipeline', 'S3', 'EC2', 'Bash', 'Oracle SQL']
+        id: 'conc-tuner',
+        title: 'Concurrent Program Performance Tuner',
+        category: 'tuning',
+        label: 'DB & TUNING',
+        summary: 'Resolves concurrent program executables, locates child SQL across v$sql/ASH, skips PL/SQL wrappers, captures DBMS_XPLAN plans, and requests Bedrock index/rewrite plans.',
+        flow: 'Executable -> Child SQL (3 strategies) -> DBMS_XPLAN -> Bedrock Index/Rewrite',
+        outcome: 'Actionable CREATE INDEX and SQL rewrite recommendations.'
       },
       {
-        id: 'cloud-analytics-modernization',
-        category: 'Data Pipelines',
-        title: 'Cloud Supply Chain Analytics Modernization',
-        summary: 'Cross-account data warehousing and analytics migration using AWS DMS, Glue, Redshift, and QuickSight Asset Bundles.',
-        problem: 'Legacy ERP reporting competed with transactional workloads, while manually rebuilding BI dashboards across AWS accounts caused drift and slow promotion cycles.',
-        solution: 'Orchestrated incremental replication with AWS DMS and Glue into Amazon Redshift, paired with automated cross-account QuickSight Asset Bundle CLI pipelines with environment-specific datasource overrides.',
-        architecture: [
-          { title: 'Oracle EBS', sub: 'Source Tables' },
-          { title: 'AWS DMS', sub: 'Incremental Sync' },
-          { title: 'AWS Glue', sub: 'ETL & Catalog' },
-          { title: 'Redshift', sub: 'Analytics Mart' },
-          { title: 'QuickSight', sub: 'Asset Bundles' }
-        ],
-        tradeoffs: [
-          'Invested upfront in parameterized datasource overrides so Asset Bundle exports migrate cleanly without manual clicks.',
-          'Offloaded heavy historical aggregations to Redshift to protect OLTP latency on Oracle.'
-        ],
-        outcome: [
-          'Cut cross-account dashboard and dataset promotion time from hours of manual work to minutes.',
-          'Improved analytics reliability and reduced contention on core operational ERP databases.'
-        ],
-        stack: ['AWS DMS', 'AWS Glue', 'Amazon Redshift', 'Amazon QuickSight', 'S3', 'Bash']
+        id: 'rag-kb',
+        title: 'Enterprise RAG & Supply Chain Chat',
+        category: 'agents',
+        label: 'AI AGENT',
+        summary: 'Chunked Oracle-to-S3 ingestion powering Bedrock Knowledge Bases (63 docs + 18K tickets) and live order/inventory lookup inside a CloudFront chat widget.',
+        flow: 'Oracle/Docs -> S3 Chunking -> Bedrock KB -> Chat Widget -> Ticket Transcript',
+        outcome: 'Self-service SOP and status resolution with full audit trail.'
+      },
+      {
+        id: 'sql-deploy',
+        title: 'Multi-Commit SQL Deployment Pipeline',
+        category: 'pipelines',
+        label: 'PIPELINES & CI/CD',
+        summary: 'Automated CodeCommit, CodeBuild, CodePipeline, S3, and EC2 workflow routing schema-scoped scripts with deployment tracking tables and MCM visibility.',
+        flow: 'CodeCommit -> CodeBuild -> S3 Staging -> EC2 Schema Router -> MCM Audit',
+        outcome: 'Repeatable, auditable schema rollouts across environments.'
+      },
+      {
+        id: 'canary-waf',
+        title: 'VPN-Gated API Canaries & Alerting',
+        category: 'pipelines',
+        label: 'PIPELINES & CI/CD',
+        summary: 'Monitors 33 API endpoints via CloudWatch Synthetics with DynamoDB-driven alert rules, WAF VPN IP allowlisting, and SNS routing to email, tickets, and Slack.',
+        flow: 'Synthetics (33, 5m) -> DynamoDB Rules -> SNS -> SIM Ticket / Slack #infra-team',
+        outcome: 'Proactive outage detection at ~$30/mo synthetic spend.'
       }
     ];
 
-    // ---------- Data: 3 Engineering Blog Articles ----------
-    const ARTICLES = [
-      {
-        id: 'chunking-strategies-rag',
-        tag: 'Generative AI & RAG',
-        date: 'Dec 2026',
-        readTime: '6 min read',
-        title: 'Chunking Strategies for Enterprise RAG: Lessons from Structured & Semi-Structured Data',
-        excerpt: 'Why fixed-character splitting breaks down on ERP runbooks and SQL docs—and how section-aware, metadata-enriched chunking fixes retrieval quality.',
-        toc: ['1. Why Fixed-Token Splitting Fails', '2. Section-Aware Chunking Pattern', '3. Metadata Pre-Filtering'],
-        contentHtml: `
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-1">1. Why Fixed-Token Splitting Fails</h4>
-          <p>Default RAG pipelines split documents blindly every N characters. On narrative blog posts that is tolerable, but on enterprise runbooks, troubleshooting guides, and Oracle reference procedures, a blind cut separates prerequisite warnings from the commands they govern.</p>
+    const grid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
 
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">2. Section-Aware Chunking Pattern</h4>
-          <p>Splitting on structural boundaries (headings, numbered procedures, or table blocks) first—and only falling back to a sliding window when a single section exceeds your budget—keeps logical instructions intact:</p>
-
-          <div class="code-wrapper relative rounded-xl bg-slate-950 border border-slate-800 overflow-hidden my-3">
-            <div class="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/70 text-[11px] font-mono text-slate-400">
-              <span>python • chunker.py</span>
-              <button type="button" onclick="copyCode(this)" class="copy-code-btn px-2 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white transition-colors">Copy Code</button>
-            </div>
-            <pre class="p-4 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto"><code><span class="tok-kw">def</span> <span class="tok-fn">chunk_by_section</span>(doc_text, max_chars=<span class="tok-num">1400</span>, overlap=<span class="tok-num">180</span>):
-    sections = split_on_headers(doc_text)  <span class="tok-cmt"># Preserve logical sections</span>
-    chunks = []
-    <span class="tok-kw">for</span> header, body <span class="tok-kw">in</span> sections:
-        <span class="tok-kw">if</span> len(body) <= max_chars:
-            chunks.append(<span class="tok-str">f"{header}\n{body}"</span>)
-        <span class="tok-kw">else</span>:
-            <span class="tok-kw">for</span> slice_text <span class="tok-kw">in</span> sliding_window(body, max_chars, overlap):
-                chunks.append(<span class="tok-str">f"{header} (cont.)\n{slice_text}"</span>)
-    <span class="tok-kw">return</span> chunks</code></pre>
-          </div>
-
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">3. Metadata Pre-Filtering</h4>
-          <p>Always attach lightweight metadata attributes (domain, module, environment scope, updated timestamp) alongside every chunk uploaded to S3. Pre-filtering narrows the semantic search space before the LLM synthesizes an answer, reducing hallucinations and improving citation precision.</p>
-        `
-      },
-      {
-        id: 'bedrock-cicd-workflows',
-        tag: 'Automation',
-        date: 'Nov 2026',
-        readTime: '5 min read',
-        title: 'Integrating Amazon Bedrock into CI/CD Workflows Without Slowing Down Releases',
-        excerpt: 'How to wire serverless LLM summaries and risk flags into AWS CodePipeline asynchronously with strict redaction and JSON schema guardrails.',
-        toc: ['1. Keep LLMs Off the Critical Path', '2. Sanitize Before You Prompt', '3. Enforce Structured Output'],
-        contentHtml: `
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-1">1. Keep LLMs Off the Critical Path</h4>
-          <p>Putting a synchronous LLM call inside a blocking deployment stage makes your pipeline fragile to transient throttling or model latency. Instead, emit a deployment event to <strong>AWS Lambda</strong> asynchronously so releases complete on schedule while summaries generate in parallel.</p>
-
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">2. Sanitize Before You Prompt</h4>
-          <p>Before sending SQL diffs or pipeline logs to Amazon Bedrock, run a deterministic redaction pass to strip credentials, endpoints, and internal identifiers.</p>
-
-          <div class="code-wrapper relative rounded-xl bg-slate-950 border border-slate-800 overflow-hidden my-3">
-            <div class="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/70 text-[11px] font-mono text-slate-400">
-              <span>python • bedrock_summary.py</span>
-              <button type="button" onclick="copyCode(this)" class="copy-code-btn px-2 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white transition-colors">Copy Code</button>
-            </div>
-            <pre class="p-4 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto"><code><span class="tok-kw">import</span> json, boto3
-
-bedrock = boto3.client(<span class="tok-str">"bedrock-runtime"</span>)
-
-<span class="tok-kw">def</span> <span class="tok-fn">summarize_release</span>(sanitized_diff: str) -> dict:
-    prompt = <span class="tok-str">f"""Summarize this SQL diff as strict JSON with keys:
-    summary, risk_level (LOW|MED|HIGH), affected_objects.
-    Diff:\n{sanitized_diff}"""</span>
-    resp = bedrock.converse(
-        modelId=<span class="tok-str">"anthropic.claude-3-5-sonnet-20241022-v2:0"</span>,
-        messages=[{<span class="tok-str">"role"</span>: <span class="tok-str">"user"</span>, <span class="tok-str">"content"</span>: [{<span class="tok-str">"text"</span>: prompt}]}]
-    )
-    <span class="tok-kw">return</span> json.loads(resp[<span class="tok-str">"output"</span>][<span class="tok-str">"message"</span>][<span class="tok-str">"content"</span>][<span class="tok-num">0</span>][<span class="tok-str">"text"</span>])</code></pre>
-          </div>
-
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">3. Enforce Structured Output</h4>
-          <p>Validating the returned JSON schema ensures every deployment summary stays concise, scannable, and ready to drop into audit logs or operational notifications without verbose boilerplate.</p>
-        `
-      },
-      {
-        id: 'legacy-oracle-aws-ai',
-        tag: 'Data Pipelines',
-        date: 'Oct 2026',
-        readTime: '6 min read',
-        title: 'Bridging Legacy Oracle Workloads with Modern AWS Cloud & AI Services',
-        excerpt: 'Practical tuning and incremental extraction patterns for feeding Oracle 19c / EBS 12.2 data into Redshift, Glue, and GenAI pipelines cleanly.',
-        toc: ['1. Optimize Upstream Before Scaling Cloud', '2. Sargable Incremental Extracts', '3. Decouple Analytics via S3'],
-        contentHtml: `
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-1">1. Optimize Upstream Before Scaling Cloud</h4>
-          <p>When downstream Glue jobs, Redshift loads, or RAG ingestion pipelines lag behind schedule, throwing bigger cloud compute at the problem rarely helps if the source Oracle query is performing an avoidable full table scan.</p>
-
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">2. Sargable Incremental Extracts</h4>
-          <p>Avoid wrapping indexed timestamp columns in functions like <code>TRUNC()</code> inside your CDC or batch extraction queries. Switching to a clean half-open range predicate unlocks index range scans and partition pruning immediately:</p>
-
-          <div class="code-wrapper relative rounded-xl bg-slate-950 border border-slate-800 overflow-hidden my-3">
-            <div class="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/70 text-[11px] font-mono text-slate-400">
-              <span>sql • incremental_extract.sql</span>
-              <button type="button" onclick="copyCode(this)" class="copy-code-btn px-2 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white transition-colors">Copy Code</button>
-            </div>
-            <pre class="p-4 text-slate-100 font-mono text-xs sm:text-sm overflow-x-auto"><code><span class="tok-cmt">-- Avoid: suppresses standard B-tree index &amp; partition pruning</span>
-<span class="tok-kw">WHERE</span> <span class="tok-fn">TRUNC</span>(last_update_date) = <span class="tok-fn">TRUNC</span>(SYSDATE - <span class="tok-num">1</span>)
-
-<span class="tok-cmt">-- Prefer: sargable half-open range predicate</span>
-<span class="tok-kw">WHERE</span> last_update_date >= <span class="tok-fn">TRUNC</span>(SYSDATE - <span class="tok-num">1</span>)
-  <span class="tok-kw">AND</span> last_update_date &lt;  <span class="tok-fn">TRUNC</span>(SYSDATE)</code></pre>
-          </div>
-
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white pt-3">3. Decouple Analytics via S3</h4>
-          <p>Landing sanitized incremental snapshots in encrypted Amazon S3 buckets decouples your transactional ERP from downstream BI (Redshift / QuickSight) and AI consumers (Amazon Q / Bedrock), allowing each system to scale independently.</p>
-        `
-      }
-    ];
-
-    // ---------- Render Project Cards ----------
-    const projectsGrid = document.getElementById('projectsGrid');
-    function renderProjects(filter = 'All') {
-      const list = filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
-      projectsGrid.innerHTML = list.map(p => `
-        <button type="button" onclick="openProject('${p.id}')"
-          class="group text-left p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/50 glass-card hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-200 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                ${p.category}
-              </span>
-              <span class="text-slate-400 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M7 17L17 7M7 7h10v10"></path>
-                </svg>
-              </span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-              ${p.title}
-            </h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              ${p.summary}
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5">
-            ${p.stack.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
-            ${p.stack.length > 4 ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono text-slate-400">+${p.stack.length - 4}</span>` : ''}
-          </div>
+    function renderProjects(filter = 'all') {
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <button type="button" data-id="${p.id}"
+          class="project-card text-left p-5 rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+          <div class="text-xs font-mono text-emerald-400">${p.label}</div>
+          <h3 class="text-lg font-bold text-white">${p.title}</h3>
+          <p class="text-sm text-slate-400 line-clamp-3">${p.summary}</p>
+          <div class="text-xs font-mono text-emerald-300/90 pt-1">Inspect flow -&gt;</div>
         </button>
       `).join('');
-    }
 
-    // ---------- Render Blog Cards ----------
-    const blogGrid = document.getElementById('blogGrid');
-    function renderBlogs() {
-      blogGrid.innerHTML = ARTICLES.map(a => `
-        <button type="button" onclick="openBlog('${a.id}')"
-          class="group text-left p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/50 glass-card hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/5 transition-all duration-200 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">
-              <span class="text-cyan-600 dark:text-cyan-400">${a.tag}</span>
-              <span>${a.readTime}</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug">
-              ${a.title}
-            </h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              ${a.excerpt}
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span>${a.date}</span>
-            <span class="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 group-hover:text-cyan-500 transition-colors">
-              Read Article
-              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
-            </span>
-          </div>
-        </button>
-      `).join('');
-    }
-
-    // ---------- Filter Tabs ----------
-    document.querySelectorAll('.filter-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-tab').forEach(b => {
-          b.className = 'filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:border-emerald-500/50';
+      grid.querySelectorAll('.project-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const proj = PROJECTS.find(x => x.id === btn.dataset.id);
+          if (!proj) return;
+          document.getElementById('modalCategory').textContent = proj.label;
+          document.getElementById('modalTitle').textContent = proj.title;
+          document.getElementById('modalSummary').textContent = proj.summary;
+          document.getElementById('modalFlow').textContent = proj.flow;
+          document.getElementById('modalOutcome').textContent = 'Impact: ' + proj.outcome;
+          modal.classList.remove('hidden');
         });
-        btn.className = 'filter-tab px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all bg-emerald-500 text-white shadow-sm shadow-emerald-500/20';
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300';
         renderProjects(btn.dataset.filter);
       });
     });
 
-    // ---------- Open Project Modal ----------
-    function openProject(id) {
-      const p = PROJECTS.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('pmCategory').textContent = p.category;
-      document.getElementById('pmTitle').textContent = p.title;
-      document.getElementById('pmProblem').textContent = p.problem;
-      document.getElementById('pmSolution').textContent = p.solution;
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.add('hidden'); });
 
-      // Render visual inline SVG/HTML flow diagram
-      document.getElementById('pmArch').innerHTML = `
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 min-w-max">
-          ${p.architecture.map((node, idx) => `
-            <div class="flex flex-col sm:flex-row items-center gap-2">
-              <div class="w-36 sm:w-32 p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-center shadow-sm">
-                <div class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 leading-tight">${node.title}</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${node.sub}</div>
-              </div>
-              ${idx < p.architecture.length - 1 ? `
-                <svg class="w-5 h-5 text-cyan-500 rotate-90 sm:rotate-0 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7"></path>
-                </svg>
-              ` : ''}
-            </div>
-          `).join('')}
-        </div>
-      `;
-
-      document.getElementById('pmTradeoffs').innerHTML = p.tradeoffs.map(t => `<li>${t}</li>`).join('');
-      document.getElementById('pmOutcome').innerHTML = p.outcome.map(o => `<li>${o}</li>`).join('');
-      document.getElementById('pmStack').innerHTML = p.stack.map(s => `
-        <span class="px-2.5 py-1 rounded-md text-xs font-mono border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${s}</span>
-      `).join('');
-
-      document.getElementById('projectModal').classList.remove('modal-hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // ---------- Open Blog Reader Modal ----------
-    function openBlog(id) {
-      const a = ARTICLES.find(item => item.id === id);
-      if (!a) return;
-      document.getElementById('bmTag').textContent = a.tag;
-      document.getElementById('bmDate').textContent = a.date;
-      document.getElementById('bmReadTime').textContent = a.readTime;
-      document.getElementById('bmTitle').textContent = a.title;
-      document.getElementById('bmToc').innerHTML = `
-        <div class="text-slate-400 uppercase tracking-wider mb-1.5">In this note</div>
-        <div class="flex flex-wrap gap-x-4 gap-y-1 text-emerald-600 dark:text-emerald-400">
-          ${a.toc.map(item => `<span>${item}</span>`).join('')}
-        </div>
-      `;
-      document.getElementById('bmContent').innerHTML = a.contentHtml;
-      document.getElementById('blogModal').classList.remove('modal-hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // ---------- Close Modals ----------
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.add('modal-hidden');
-      document.body.style.overflow = '';
-    }
-    ['projectModal', 'blogModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeModal('projectModal');
-        closeModal('blogModal');
-      }
-    });
-
-    // ---------- Copy Code Button (Safe execCommand fallback) ----------
-    function copyCode(btn) {
-      const codeEl = btn.closest('.code-wrapper').querySelector('pre code');
-      if (!codeEl) return;
-      const ta = document.createElement('textarea');
-      ta.value = codeEl.innerText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-
-      const original = btn.textContent;
-      btn.textContent = 'Copied!';
-      btn.classList.add('bg-emerald-600', 'text-white');
-      setTimeout(() => {
-        btn.textContent = original;
-        btn.classList.remove('bg-emerald-600', 'text-white');
-      }, 1800);
-    }
-
-    // ---------- Theme Toggle ----------
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
-    if (localStorage.getItem('sk-theme') === 'light') {
-      htmlEl.classList.remove('dark');
-    }
-    themeToggle.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
-      localStorage.setItem('sk-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-    });
-
-    // ---------- Mobile Menu ----------
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const menuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // ---------- Toast & Contact Helpers ----------
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-      }, 2600);
-    }
-
-    function copyEmail() {
-      const email = 'sainath.kurapati@example.com';
-      const ta = document.createElement('textarea');
-      ta.value = email;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Copied placeholder email — update in index.html');
-    }
-
-    function openResumeNotice() {
-      showToast('Link your hosted Resume PDF URL in index.html');
-    }
-
-    // ---------- Initialize ----------
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderProjects('All');
-    renderBlogs();
+    renderProjects();
   </script>
 </body>
 </html>
