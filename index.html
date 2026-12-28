@@ -151,6 +151,51 @@
           <p class="text-xs text-slate-400">Ticket lifecycle: Classify (15 types) -> Auto-query / KB -> Comment + Chat link -> Manager approval -> Auto-provision -> WBR/MBR analytics.</p>
         </div>
       </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+        <h3 class="text-sm font-mono font-semibold text-emerald-300 uppercase">Full Platform Architecture</h3>
+        <pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">+===========================================================================+
+|                          USER INTERFACES                                  |
+|  Chat Widget    Slack Bot    SIM Tickets    7 Dashboards    Mobile        |
+|  (CloudFront)   (Events)    (Tickety API)  (S3/CloudFront) (NxtGen)      |
++====+============+============+=============+==============+==============+
+     |            |            |             |              |
+     v            v            v             v              v
++===========================================================================+
+|                        EDGE &amp; SECURITY LAYER                              |
+|  CloudFront + ACM (TLS) -> WAF MultiGuard (VPN IPs) -> API Gateway (7)   |
++===========================================================================+
+     |                                          |
+     v                                          v
++========================+    +====================================+
+| AI Lambda (NO VPC)     |    | DB Lambda (IN VPC)                 |
+| - Bedrock IAM only     |    | - Oracle read-only via Secrets Mgr |
+| - Ticket classification|    | - v$sql, v$session, ASH, AWR       |
+| - SQL generation       |    | - 21 custom EBS schemas            |
+| - RAG + KB search      |    | - ZERO Bedrock access              |
+| - ZERO DB access       |    +====================================+
++========================+              |
+     |                                  v
+     v                    +====================================+
++========================+| Oracle EBS 19c (Prod)              |
+| Amazon Bedrock         || - FND, INV, ONT, PO, AP, AR, GL   |
+| Claude Haiku/Sonnet    || - 21 DSCS custom schemas           |
+| - 15-cat classify      |+====================================+
+| - NL-to-SQL            |
+| - Explain plans        |    +====================================+
+| - KB: 63 docs + 18K tx |    | DynamoDB (8 tables)                |
++========================+    | Tickets, Sessions, MCM, Alerts,    |
+                              | Freeze Cal, Metrics, State, Config |
++========================+    +====================================+
+| EventBridge Schedules  |
+| 60s agent poll         |    +====================================+
+| 2m audit refresh       |    | S3 + Redshift + Secrets Manager    |
+| 5m canary check        |    | Wiki docs, Learned resolutions,    |
+| 1h cache refresh       |    | Analytics DW, Oracle credentials   |
+| 7d KB sync             |    +====================================+
++========================+</pre>
+      </div>
+
       <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-mono font-semibold text-white uppercase">Monthly Cost &amp; ROI Breakdown</h3>
@@ -257,7 +302,7 @@
     const PROJECTS = [
       {
         id: 'ticket-agent', title: 'Autonomous Ticket Resolution Agent', category: 'agents', label: 'AI AGENT',
-        flow: 'EventBridge (60s) -> Classify (15) -> ERP/KB -> Comment -> Approval -> Provision',
+        flow: 'EventBridge (60s cron)\n  |\n  v\n+------------------+     +------------------+     +------------------+\n| Lambda: Agent    |---->| Bedrock Claude   |---->| DynamoDB State   |\n| (Python 3.12)    |     | 15-Cat Classify  |     | Machine + Dedup  |\n+------------------+     +------------------+     +------------------+\n  |                         |                         |\n  v                         v                         v\n+------------------+     +------------------+     +------------------+\n| Tickety API      |     | Bedrock KB       |     | Oracle EBS       |\n| Poll Open Items  |     | 63 docs + 18K tx |     | Read-Only Lookup |\n+------------------+     +------------------+     +------------------+\n  |                                                   |\n  +----> SIM Comment (classification + links) <-------+\n  |\n  v\n+------------------+     +------------------+\n| Manager Approval |---->| Auto-Provision   |\n| (DynamoDB check) |     | EBS/Redshift/APEX|\n+------------------+     +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Enterprise ERP support queues drown senior engineers in repetitive lookups, misrouted tickets, and manual access requests. Across 1,500+ monthly tickets, human triage spent most of its cycle verifying document identifiers, locating historical runbooks, and confirming manager approvals before touching production environments.' },
           { heading: '2. Architecture & Data Flow', text: 'An EventBridge rule fires every 60 seconds to invoke a Python 3.12 Lambda. The agent queries the ticketing API for open items, deduplicates against DynamoDB state records, and routes each new ticket through Bedrock (Claude) for 15-category classification. When an order or PO reference appears, a scoped read-only lookup retrieves current status, while Bedrock Knowledge Bases surfaces semantically similar resolved tickets and SOPs.' },
@@ -268,7 +313,7 @@
       },
       {
         id: 'db-monitor', title: 'Two-Lambda AI Database Monitor', category: 'tuning', label: 'DB & TUNING',
-        flow: 'POST /ai/generate-sql -> GET /runsql (VPC) -> POST /ai/explain',
+        flow: 'Browser (VPN Only)\n  |\n  v\n+------------------+     +------------------+\n| CloudFront + WAF |---->| API Gateway HTTP |\n| (VPN IP ACL)     |     | (7 routes)       |\n+------------------+     +------------------+\n  |                         |\n  v                         v\n+------------------+     +------------------+\n| AI Lambda        |     | DB Lambda        |\n| (NO VPC)         |     | (IN VPC)         |\n| Bedrock IAM only |     | Oracle read-only |\n| ZERO DB access   |     | ZERO Bedrock     |\n+------------------+     +------------------+\n  |         ^                 |         ^\n  |  Step 3 |    Step 2       |         |\n  +--NL SQL-+---->Encoded---->+  Secrets Mgr\n  |                           |\n  v                           v\n+------------------+     +------------------+\n| Bedrock Claude   |     | Oracle 19c EBS   |\n| generate-sql     |     | v$sql, v$session |\n| explain results  |     | ASH, AWR views   |\n+------------------+     +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Diagnosing intermittent database slowdowns requires stitching together active session history, SQL text, and execution statistics across multiple consoles. On-call engineers often lose 20-40 minutes translating an incident question into the right diagnostic query. Giving a single LLM-backed service broad network and database access creates unacceptable blast radius.' },
           { heading: '2. Architecture & Data Flow', text: 'The Two-Lambda pattern separates reasoning from database execution across an HTTP API Gateway behind CloudFront and VPN-restricted WAF. Step one sends the operator question to the AI Lambda (outside VPC) where Bedrock drafts a read-only diagnostic query. Step two sends the encoded query to the DB Lambda (inside VPC) which validates read-only constraints and executes against Oracle. Step three returns telemetry to the AI Lambda for plain-English root-cause synthesis.' },
@@ -279,7 +324,7 @@
       },
       {
         id: 'conc-tuner', title: 'Concurrent Program Performance Tuner', category: 'tuning', label: 'DB & TUNING',
-        flow: 'Executable -> Child SQL (3 strategies) -> DBMS_XPLAN -> Bedrock Index/Rewrite',
+        flow: 'Dashboard: Select Slow Program\n  |\n  v\n+------------------+\n| Resolve Metadata |  FND_CONCURRENT_PROGRAMS\n| short_name, exe  |  FND_EXECUTABLES\n+------------------+\n  |\n  v  (3 SQL Discovery Strategies)\n+------------------+  +------------------+  +------------------+\n| Strategy A:      |  | Strategy B:      |  | Strategy C:      |\n| ACTION = req_id  |  | MODULE LIKE pkg  |  | ASH sample_time  |\n| in v$sql         |  | in v$sql         |  | by request_id    |\n+------------------+  +------------------+  +------------------+\n  |                      |                      |\n  +----------+-----------+----------------------+\n             |\n             v\n+------------------+     +------------------+\n| Filter PL/SQL    |---->| DBMS_XPLAN       |\n| wrappers (BEGIN) |     | DISPLAY_CURSOR   |\n+------------------+     | + v$sql_plan     |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Bedrock Claude   |\n                         | Index candidates |\n                         | Predicate rewrite|\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Long-running ERP concurrent programs wrap dozens of SQL statements inside PL/SQL packages. Naive profilers stop at the outer anonymous block, leaving DBAs to manually correlate request IDs, cursor child numbers, and execution plans before proposing an index or rewrite.' },
           { heading: '2. Architecture & Data Flow', text: 'The backend resolves executable metadata from concurrent program tables and applies three SQL-discovery strategies: matching action identifiers to request IDs, correlating package names in shared SQL areas, and scanning active session history. It filters out PL/SQL wrappers, captures execution plans via cursor display utilities, and packages plans with runtime stats for Bedrock analysis.' },
@@ -290,7 +335,7 @@
       },
       {
         id: 'rag-kb', title: 'Enterprise RAG & Supply Chain Chat', category: 'agents', label: 'AI AGENT',
-        flow: 'Oracle/Docs -> S3 Chunking -> Bedrock KB -> Chat Widget -> Ticket Transcript',
+        flow: 'Sources                    Ingestion                  Query Time\n+-----------+             +------------------+        +------------------+\n| Wiki Docs |--+          | S3 Chunking      |        | Chat Widget      |\n| (63 pages)|  |          | + Metadata Tags  |        | (CloudFront)     |\n+-----------+  +--------->+------------------+        +------------------+\n+-----------+  |            |                           |\n| Resolved  |--+            v                           v\n| Tickets   |  |          +------------------+        +------------------+\n| (18,741+) |--+          | Bedrock KB       |<-------| Bedrock Claude   |\n+-----------+             | Vector Index     |        | RAG + Live Query |\n+-----------+             +------------------+        +------------------+\n| 21 Custom |                                           |\n| Schemas   |----(live read-only lookup)--------------->+\n+-----------+                                           |\n                                                        v\n                                                      +------------------+\n                                                      | Slack / SIM Post |\n                                                      | Transcript Audit |\n                                                      +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Institutional knowledge is split between static wikis, thousands of resolved incident threads, and live transactional tables. Traditional keyword search misses operational nuance, while standalone chatbots hallucinate ERP statuses or invent policy steps.' },
           { heading: '2. Architecture & Data Flow', text: 'Scheduled extraction pipelines stage sanitized documentation and 18,741+ historical ticket corpora in S3 to power Bedrock Knowledge Bases. At query time, the chat widget pairs retrieved SOP passages with live read-only supply chain lookups and can post the full transcript back to the originating ticket. Supports 21 custom Oracle table schemas.' },
@@ -301,7 +346,7 @@
       },
       {
         id: 'mcm-dashboard', title: 'AI-Powered MCM Deployment Tracker', category: 'pipelines', label: 'PIPELINES & CI/CD',
-        flow: 'CodeCommit -> AI SQL Review (11 checks) -> Prod Guardrails (8) -> Deploy -> Slack',
+        flow: 'Developer\n  |\n  v\n+------------------+     +------------------+\n| CodeCommit Push  |---->| MCM Dashboard    |\n| SQL artifacts    |     | Kanban/Table/Cal |\n+------------------+     +------------------+\n                           |\n                           v\n                         +------------------+\n                         | AI SQL Review    |\n                         | 11 Checks:       |\n                         | Risk Score       |\n                         | Rollback Gen     |\n                         | Compliance       |\n                         | Dependency Graph |\n                         | Conflict Detect  |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Prod Guardrails  |\n                         | 8 Pre-Deploy:    |\n                         | Infra-team only  |\n                         | Freeze calendar  |\n                         +------------------+\n                           |\n                           v\n+------------------+     +------------------+\n| Oracle EBS Prod  |<----| Schema Router    |\n| Multi-schema     |     | Transactional    |\n+------------------+     +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Slack #dscs-     |\n                         | deployments      |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Database schema changes across multi-module ERP estates fail most often from ordering mistakes, scripts routed to the wrong schema, or missing deployment audit records. Manual SQL*Plus execution creates drift between source repositories and production tracking.' },
           { heading: '2. Architecture & Data Flow', text: 'Kanban board, table, calendar, and personal views track every change. AI SQL review provides 11 analysis features: risk scoring, rollback generation, compliance check, dependency graph, conflict detection, and historical analysis. 8 production guardrails enforce approval before deployment. CodeCommit integration provides SQL file preview.' },
@@ -312,7 +357,7 @@
       },
       {
         id: 'canary-waf', title: 'VPN-Gated API Canaries & Alert Engine', category: 'pipelines', label: 'MONITORING',
-        flow: 'Synthetics (33, 5m) -> DynamoDB Rules (72) -> SNS -> SIM Ticket / Slack',
+        flow: 'CloudWatch Synthetics (33 canaries, 5-min cadence)\n  |\n  | 7 Groups: Core/APEX, Mobile, Trident/OSS, PO, RAD, Dashboards, SNOW\n  v\n+------------------+     +------------------+\n| CloudWatch       |---->| DynamoDB Rules   |\n| Metrics + Alarms |     | 72 Alert Rules:  |\n+------------------+     | Perf (20)        |\n                         | Sessions (8)     |\n                         | Storage (10)     |\n                         | Conc Proc (7)    |\n                         | EBS App (8)      |\n                         | Supply Chain (5) |\n                         | DB Health (4)    |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | SNS Fan-Out      |\n                         +------------------+\n                         /        |         \\\n                        v         v          v\n                   +---------+ +--------+ +--------+\n                   | Email   | | SIM    | | Slack  |\n                   | Alerts  | | Ticket | | #infra |\n                   +---------+ +--------+ +--------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Internal operations APIs degrade silently due to expired certificates, upstream auth shifts, or regional throttling long before users file high-severity tickets. Hardcoding alert thresholds inside application code slows incident response during roster rotations.' },
           { heading: '2. Architecture & Data Flow', text: 'CloudWatch Synthetics probes 33 API endpoints across 7 application groups on a 5-minute cadence. 72 alert rules stored in DynamoDB cover Performance (20), Sessions & Locks (8), Storage (10), Concurrent Processing (7), EBS Application (8), Supply Chain (5), and Database Health (4). Anomalies fan out via SNS to email, SIM tickets, and Slack #infra-team.' },
@@ -323,7 +368,7 @@
       },
       {
         id: 'db-audit', title: 'Developer Database Audit Dashboard', category: 'security', label: 'SECURITY',
-        flow: 'Session Audit Table -> Lambda (2m) -> Risk Scoring -> Policy Compliance -> CSV Export',
+        flow: 'Oracle EBS Production\n+------------------+\n| XXDBA_SESSION_   |  Captures: OS_USER, MACHINE,\n| AUDIT table      |  PROGRAM, IP, LOGON_TIME\n+------------------+\n  |\n  v (every 2 min)\n+------------------+     +------------------+\n| Lambda: Audit    |---->| Risk Scoring     |\n| Refresh          |     | Per Developer    |\n+------------------+     +------------------+\n  |                         |\n  v                         v\n+------------------+     +------------------+\n| v$sql Capture    |     | Policy Checks:   |\n| SQL Recording    |     | No APPS access   |\n| 90-day retention |     | No after-hours   |\n+------------------+     | No weekend       |\n                         | No DDL/DML       |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Dashboard:       |\n                         | Heatmap, Trends  |\n                         | Violations, CSV  |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Developers connecting to production Oracle EBS via Toad or SQL Developer with APPS schema credentials have full write access to all EBS data. Without visibility into who connects, when, and what SQL they execute, compliance and security teams cannot enforce accountability.' },
           { heading: '2. Architecture & Data Flow', text: 'A custom session audit table captures every developer login with OS user, machine, program, and IP. Lambda refreshes the dashboard every 2 minutes with risk scoring, policy compliance checks (no APPS access, no after-hours, no weekend), developer risk profiles, connection heatmaps, daily trends, and full SQL session recording with 90-day retention.' },
@@ -334,7 +379,7 @@
       },
       {
         id: 'scheduler', title: 'Concurrent Job Scheduler Portal', category: 'agents', label: 'SELF-SERVICE',
-        flow: 'Portal UI -> Lambda -> Oracle FND APIs -> Schedule/Hold/Cancel -> Audit Log',
+        flow: 'User (VPN)\n  |\n  v\n+------------------+     +------------------+\n| Scheduler Portal |---->| API Gateway      |\n| (S3/CloudFront)  |     | + WAF            |\n+------------------+     +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Lambda Handler   |\n                         | Role-based ACL   |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Oracle FND APIs  |\n                         | FND_CONCURRENT   |\n                         | Schedule/Hold/   |\n                         | Cancel/Status    |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Audit Log        |\n                         | User + Action +  |\n                         | Before/After     |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Managing Oracle EBS concurrent program schedules requires DBA access to the application tier. Business users and developers cannot self-service schedule changes, holds, or cancellations without filing tickets and waiting for DBA availability.' },
           { heading: '2. Architecture & Data Flow', text: 'A self-service portal backed by Lambda and Oracle FND concurrent program APIs allows authorized users to view running jobs, schedule new requests, place holds, and cancel pending jobs. All actions are logged with user identity, timestamp, and before/after state.' },
@@ -345,7 +390,7 @@
       },
       {
         id: 'dms-pipeline', title: 'DMS Oracle-to-Redshift Pipeline & Auto-Recovery', category: 'data', label: 'DATA & INFRA',
-        flow: 'Oracle CDC -> DMS (35 tables) -> Redshift | EventBridge -> Lambda -> Auto-Restart',
+        flow: 'Oracle EBS (Source)\n  |\n  | CDC (Change Data Capture)\n  v\n+------------------+     +------------------+\n| DMS Replication  |---->| Redshift         |\n| 35 Tables        |     | Analytics DW     |\n| Full + CDC       |     +------------------+\n+------------------+\n  |\n  | (on failure - redo log purge)\n  v\n+------------------+     +------------------+\n| EventBridge      |---->| Lambda: Recovery |\n| State Change     |     | restart-task     |\n| Detection        |     | --reload-target  |\n+------------------+     | TRUNCATE mode    |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | DMS Task Restart |\n                         | Preserves Views  |\n                         | Auto-Recovery    |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Replicating 35 Oracle EBS tables to Redshift via DMS suffered recurring CDC failures caused by Oracle archived redo log purging. Critical WAMOS tables required manual DBA intervention to restart, causing data staleness in analytics dashboards.' },
           { heading: '2. Architecture & Data Flow', text: 'DMS full-load plus CDC tasks replicate 35 tables continuously. For critical WAMOS tables, dedicated DMS tasks with auto-recovery via EventBridge + Lambda automatically detect state changes and restart failed tasks with reload-target. TargetTablePrepMode set to TRUNCATE_BEFORE_LOAD preserves dependent Redshift views.' },
@@ -356,7 +401,7 @@
       },
       {
         id: 'mcp-server', title: 'MCP Oracle Server on ECS Fargate', category: 'agents', label: 'AI AGENT',
-        flow: 'MCP Client (Kiro/Q Dev) -> ALB (VPN only) -> ECS Fargate -> Oracle Read-Only',
+        flow: 'IDE (Kiro / Q Developer)\n  |\n  | MCP Protocol (SSE / HTTP)\n  v\n+------------------+     +------------------+\n| Internal ALB     |---->| ECS Fargate      |\n| SG: VPN prefix   |     | TypeScript MCP   |\n| pl-4e2ece27      |     | Server           |\n+------------------+     +------------------+\n                           |\n                           | Tools:\n                           | - query\n                           | - list_tables\n                           | - describe_table\n                           | - get_sample_data\n                           | - search\n                           | - get_relationships\n                           v\n                         +------------------+\n                         | Oracle EBS 19c   |\n                         | Read-Only Pool   |\n                         | Secrets Manager  |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'AI coding assistants like Kiro and Q Developer need structured access to Oracle EBS metadata—table schemas, relationships, and sample data—without exposing write access or requiring developers to manage database connections directly.' },
           { heading: '2. Architecture & Data Flow', text: 'A TypeScript MCP server deployed on ECS Fargate behind an internal ALB exposes tools: query, list_tables, describe_table, get_sample_data, search, and get_relationships. Supports both SSE transport for direct MCP clients and HTTP transport for QuickSuite agents.' },
@@ -367,7 +412,7 @@
       },
       {
         id: 'access-hub', title: 'AccessHub Self-Service Provisioning', category: 'agents', label: 'SELF-SERVICE',
-        flow: 'Portal -> Request -> Manager Approval (DynamoDB) -> Lambda -> Oracle/Redshift/APEX Grant',
+        flow: 'User\n  |\n  v\n+------------------+     +------------------+\n| AccessHub Portal |---->| API Gateway      |\n| Request + Reason |     +------------------+\n+------------------+       |\n                           v\n                         +------------------+\n                         | DynamoDB State   |\n                         | PENDING -> APPROVED -> PROVISIONED\n                         +------------------+\n                           |\n                           v (after manager approval)\n                         +------------------+\n                         | Lambda Provision |\n                         +------------------+\n                         /        |         \\\n                        v         v          v\n                   +---------+ +--------+ +--------+\n                   | Oracle  | | Redshift| | APEX   |\n                   | FND Resp| | Schema  | | Wkspace|\n                   | Grant   | | Grant   | | Access |\n                   +---------+ +--------+ +--------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Access provisioning for Oracle EBS responsibilities, Redshift schemas, and APEX workspaces required manual DBA execution after ticket-based approval chains. Average provisioning time was 24 hours with multiple handoffs.' },
           { heading: '2. Architecture & Data Flow', text: 'Self-service portal collects access requests with justification. DynamoDB tracks approval state machine. After manager sign-off, Lambda executes provisioning across Oracle EBS (FND responsibilities), Redshift (schema grants), and APEX (workspace access) using scoped credentials from Secrets Manager.' },
@@ -378,7 +423,7 @@
       },
       {
         id: 'supply-chain', title: 'Supply Chain Business Intelligence Dashboard', category: 'tuning', label: 'BUSINESS INTEL',
-        flow: 'Oracle EBS (Real-time) -> 14 Features -> 5 Sub-tabs -> AI Commentary',
+        flow: 'Oracle EBS (Live Queries)\n  |\n  v\n+------------------+     +------------------+\n| DB Lambda (VPC)  |---->| 14 Features      |\n| Read-Only        |     | Real-Time Data   |\n+------------------+     +------------------+\n                           |\n          +----------------+----------------+\n          |        |        |       |       |\n          v        v        v       v       v\n       +------+ +------+ +-----+ +-----+ +------+\n       | Ops  | |Orders| | Inv | |Suppl| |Month |\n       | (8)  | | (4)  | | (3) | | (3) | |End   |\n       +------+ +------+ +-----+ +-----+ +------+\n       WH Ops   PO Track  Item    Score   Checklist\n       Intf HP  Shipment   Avail  Spend   Readiness\n       Stuck    Exceptions Health  Aging\n       Backlog  Req Cycle  Sites',
         sections: [
           { heading: '1. Context & Problem', text: 'Supply chain operations teams needed real-time visibility into warehouse operations, order lifecycle, inventory health, supplier performance, and month-end readiness without writing SQL or waiting for scheduled reports.' },
           { heading: '2. Architecture & Data Flow', text: '14 business features organized into 5 sub-tabs: Operations (warehouse ops, interface health, user productivity, stuck orders, receiving backlog), Orders (PO lifecycle tracker, shipment pipeline, order exceptions), Inventory (item lookup, site comparison, item availability), Suppliers (scorecard, PO spend, invoice aging), and Month-End readiness checklist. All query Oracle EBS in real-time.' },
@@ -389,7 +434,7 @@
       },
       {
         id: 'waf-security', title: 'WAF MultiGuard & Security Remediation', category: 'security', label: 'SECURITY',
-        flow: 'Shepherd Finding -> Diagnose -> WAF IP Set / ACL -> CloudFront Associate -> Verify',
+        flow: 'Shepherd Alert\n  |\n  v\n+------------------+     +------------------+\n| Diagnose Issue   |---->| WAF IP Set       |\n| CloudFront/ALB   |     | 80+ Amazon VPN   |\n| Public Exposure  |     | CIDR Ranges      |\n+------------------+     +------------------+\n                           |\n                           v\n                         +------------------+\n                         | WAF WebACL       |\n                         | Default: BLOCK   |\n                         | Rule: Allow VPN  |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Associate to     |\n                         | CloudFront Dist  |\n                         | or ALB           |\n                         +------------------+\n                           |\n                           v\n                         +------------------+\n                         | Verify: curl     |\n                         | from non-VPN     |\n                         | expect 403       |\n                         +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Multiple CloudFront distributions and ALBs were flagged by Shepherd for lacking approved authentication on publicly accessible endpoints. WAF misconfigurations including double base64 encoding bugs left production APEX paths exposed to the public internet.' },
           { heading: '2. Architecture & Data Flow', text: 'Built WAF WebACLs with Amazon corporate VPN IP sets (80+ CIDR ranges) as default-block with allow rules for authorized IPs. Diagnosed and fixed a critical double base64 encoding bug on the APEX production ALB WAF that rendered block rules ineffective. Associated WAF ACLs with CloudFront distributions and verified blocking with sampled requests.' },
@@ -400,7 +445,7 @@
       },
       {
         id: 'iam-hardening', title: 'IAM Security Hardening & Least Privilege', category: 'security', label: 'SECURITY',
-        flow: 'Audit Admin Policies -> Scope to Services -> 4 Targeted Policies per User -> Verify',
+        flow: 'Before: IAM User\n+------------------+\n| AdministratorAccess (REMOVE)\n| CustomAdminAccess x3 (REMOVE)\n+------------------+\n\nAfter: 4 Scoped Policies\n+------------------+     +------------------+\n| Deploy User:     |     | Portal User:     |\n| Policy 1: DMS    |     | Policy 1: EC2    |\n| Policy 2: Redshift|    | Policy 2: SSM    |\n| Policy 3: Glue   |     | Policy 3: Lambda |\n| Policy 4: Lambda |     | Policy 4: APIGW  |\n|   S3, CW, IAM*   |     |   S3, Code Svc   |\n+------------------+     +------------------+\n  * IAM scoped to PassRole only',
         sections: [
           { heading: '1. Context & Problem', text: 'Two AWS accounts had IAM users with AdministratorAccess policies—a critical Shepherd vulnerability. Deploy and portal users had broad admin access when they only needed specific service permissions for DMS, Redshift, Lambda, and code services.' },
           { heading: '2. Architecture & Data Flow', text: 'Replaced AdministratorAccess with 4 targeted policies per user. Deploy user: DMS, Redshift, Glue, Lambda, S3, CloudWatch, scoped IAM, and CodeCommit. Portal user: EC2, SSM, Lambda, API Gateway, S3, and code services. Removed 3 custom AdminAccess policies from each account.' },
@@ -411,7 +456,7 @@
       },
       {
         id: 'privatelink', title: 'VPC PrivateLink Cross-Account Database Access', category: 'data', label: 'DATA & INFRA',
-        flow: 'NLB (6 AZs) -> Endpoint Service -> Cross-Account/Region -> Oracle/Redshift',
+        flow: 'DSCS Account (771603377820)\n+------------------+     +------------------+\n| Oracle DB / RDS  |<----| NLB (6 AZs)     |\n| Port 1521        |     | Internal         |\n+------------------+     +------------------+\n+------------------+       |\n| Redshift Cluster |       v\n+------------------+     +------------------+\n                         | VPC Endpoint Svc |\n                         | acceptance-req   |\n                         | cross-region: on |\n                         +------------------+\n                           |\n          +----------------+----------------+\n          |                |                |\n          v                v                v\n+------------------+ +-----------+ +------------------+\n| Account A        | | Account B | | Account C        |\n| us-east-1        | | us-east-1 | | us-west-2        |\n| vpce-0dcc...     | | vpce-...  | | --service-region |\n+------------------+ +-----------+ |  us-east-1       |\n                                   +------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'Multiple partner accounts needed secure access to DSCS Redshift and Oracle databases without exposing them to the public internet or managing complex VPC peering across accounts and regions.' },
           { heading: '2. Architecture & Data Flow', text: 'Created NLB-backed VPC Endpoint Services across all 6 availability zones. Authorized partner accounts and enabled cross-region endpoint support for us-west-2 consumers. Configured Redshift endpoint authorization for direct cluster access. Resolved cross-region PrivateLink issues by enabling supported-regions configuration.' },
@@ -422,7 +467,7 @@
       },
       {
         id: 'glue-etl', title: 'Glue ETL & Cross-System Data Sync', category: 'data', label: 'DATA & INFRA',
-        flow: 'Redshift (377 cols, 220M rows) -> Glue JDBC -> Oracle PROD | S3 CSV -> DMS',
+        flow: 'Redshift\n+------------------+\n| dscs_coupa_pr_v  |\n| 377 cols, 220M+  |\n+------------------+\n  |\n  | Direct JDBC (not UNLOAD)\n  v\n+------------------+     +------------------+\n| AWS Glue ETL     |---->| Oracle PROD      |\n| 10 G.1X workers  |     | Primary Host     |\n| Daily trigger    |     | CLOB mapping     |\n+------------------+     +------------------+\n\nOracle EBS (Source)\n+------------------+\n| XXAMZ_ARMA_      |\n| UNRETURNED_DETAIL|\n| 889,558 rows     |\n+------------------+\n  |\n  | DMS Full + CDC\n  v\n+------------------+\n| S3 (CSV format)  |\n| Column headers   |\n| Insert/Update/Del|\n+------------------+',
         sections: [
           { heading: '1. Context & Problem', text: 'The dscs_coupa_pr_v table with 377 columns and 220M+ rows needed to sync from Redshift to Oracle PROD daily. Oracle VARCHAR2 limits, Redshift UNLOAD performance issues, and read-only database routing added complexity. Additionally, Oracle-to-S3 replication was needed for ARMA data.' },
           { heading: '2. Architecture & Data Flow', text: 'AWS Glue ETL job reads from Redshift via direct JDBC (not UNLOAD), handles Oracle CLOB type mapping for oversized columns, and writes to the correct primary Oracle host. Daily scheduling via Glue triggers with 10 G.1X workers. Separate DMS task replicates ARMA tables to S3 in CSV format with full-load plus CDC.' },
